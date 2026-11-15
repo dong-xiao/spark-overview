@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spark — WhatsApp storefront, screens 1–4</title>
+<link rel="stylesheet" href="diagram.css">
+</head>
+<body>
+<section class="slide">
+
+  <header class="slide-head">
+    <div>
+      <div class="eyebrow">Spark · business overview · 4 of 7</div>
+      <h1>Inside the customer’s WhatsApp — browse, quote, pay</h1>
+      <p class="sub">A simulated retail conversation. No app to install, no Spark-branded screen: WhatsApp renders native cards, lists and buttons, and every tap maps to a typed backend call.</p>
+    </div>
+    <div class="badge">Simulated data · TZS · Dar es Salaam</div>
+  </header>
+
+  <div class="wa-row">
+
+    <!-- 1 CATALOG -->
+    <div class="wa-unit">
+      <div class="phone"><div class="phone-screen">
+        <div class="wa-status"><span>9:41</span><span class="icons">▮▮▮ ⌁ ▰</span></div>
+        <div class="wa-head">
+          <div class="wa-back">‹</div>
+          <div class="wa-avatar">KH</div>
+          <div class="wa-id"><b>Kariakoo Home &amp; Phone</b><span>online · typically replies in seconds</span></div>
+          <div class="wa-head-icons">⌕ ⋮</div>
+        </div>
+        <div class="wa-chat">
+          <div class="wa-date">TODAY</div>
+          <div class="wa-in">Karibu Neema! Here are this week’s bestsellers. Tap a product for price and stock.<span class="wa-time">09:41</span></div>
+
+          <div class="wa-carousel">
+            <div class="wa-prod">
+              <div class="wa-prod-img" style="background:#fffbeb">
+                <svg viewBox="0 0 64 80"><rect x="26" y="3" width="12" height="7" rx="2" fill="#0f766e"/><rect x="28" y="10" width="8" height="5" fill="#0f766e"/><path d="M20 15h24a7 7 0 0 1 7 7v46a7 7 0 0 1-7 7H20a7 7 0 0 1-7-7V22a7 7 0 0 1 7-7z" fill="#f59e0b"/><rect x="18" y="31" width="28" height="24" rx="3" fill="#fffbeb"/><text x="32" y="44" text-anchor="middle" font-size="8" font-weight="700" fill="#b45309">SUN</text><text x="32" y="53" text-anchor="middle" font-size="9" font-weight="800" fill="#92400e">5L</text></svg>
+              </div>
+              <div class="wa-prod-body"><b>Sunlight 5L</b><span>TZS 18,500</span><i>24 in stock</i></div>
+            </div>
+            <div class="wa-prod">
+              <div class="wa-prod-img" style="background:#eff6ff">
+                <svg viewBox="0 0 64 80"><rect x="20" y="9" width="24" height="9" rx="2" fill="#1e40af"/><rect x="12" y="18" width="40" height="54" rx="5" fill="#2563eb"/><rect x="16" y="32" width="32" height="22" rx="3" fill="#fff"/><text x="32" y="43" text-anchor="middle" font-size="8" font-weight="800" fill="#1e40af">ARIEL</text><text x="32" y="51" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">1kg</text></svg>
+              </div>
+              <div class="wa-prod-body"><b>Ariel 1kg</b><span>TZS 6,500</span><i>41 in stock</i></div>
+            </div>
+            <div class="wa-prod">
+              <div class="wa-prod-img" style="background:#f8fafc">
+                <svg viewBox="0 0 64 80"><rect x="25" y="5" width="4" height="12" rx="1" fill="#64748b"/><rect x="35" y="5" width="4" height="12" rx="1" fill="#64748b"/><rect x="18" y="16" width="28" height="32" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="2"/><rect x="28" y="40" width="8" height="3" rx="1.5" fill="#64748b"/><path d="M32 48v14" stroke="#94a3b8" stroke-width="2"/><path d="M24 62h16" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="wa-prod-body"><b>Anker 20W</b><span>TZS 25,000</span><i>12 in stock</i></div>
+            </div>
+          </div>
+
+          <div class="wa-card">
+            <div class="wa-card-body" style="padding-top:6px">Browse by category or ask for anything else.</div>
+            <div class="wa-btn">Browse all products</div>
+            <div class="wa-btn">Delivery areas &amp; fees</div>
+            <div class="wa-btn">Talk to a person</div>
+          </div>
+        </div>
+        <div class="wa-input"><div class="field">Message</div><div class="circle">＋</div></div>
+      </div></div>
+
+      <div class="wa-cap">
+        <h3><span>1 ·</span> Catalog</h3>
+        <p><code style="font-family:ui-monospace,monospace">product_list</code> message. Customer-safe names, prices and stock only.</p>
+        <div class="tools"><code>search_products</code><code>get_product</code><code>check_stock</code></div>
+      </div>
+    </div>
+
+    <!-- 2 PRODUCT -->
+    <div class="wa-unit">
+      <div class="phone"><div class="phone-screen">
+        <div class="wa-status"><span>9:42</span><span class="icons">▮▮▮ ⌁ ▰</span></div>
+        <div class="wa-head">
+          <div class="wa-back">‹</div>
+          <div class="wa-avatar">KH</div>
+          <div class="wa-id"><b>Kariakoo Home &amp; Phone</b><span>online</span></div>
+          <div class="wa-head-icons">⌕ ⋮</div>
+        </div>
+        <div class="wa-chat">
+          <div class="wa-date">TODAY</div>
+          <div class="wa-out">Nahitaji 2 × Sunlight 5L. Delivery to Kariakoo.<span class="wa-time">09:42 ✓✓</span></div>
+
+          <div class="wa-card">
+            <div style="height:92px;background:linear-gradient(135deg,#fffbeb,#fef3c7);display:flex;align-items:center;justify-content:center">
+              <svg viewBox="0 0 64 80" style="height:78px"><rect x="26" y="3" width="12" height="7" rx="2" fill="#0f766e"/><rect x="28" y="10" width="8" height="5" fill="#0f766e"/><path d="M20 15h24a7 7 0 0 1 7 7v46a7 7 0 0 1-7 7H20a7 7 0 0 1-7-7V22a7 7 0 0 1 7-7z" fill="#f59e0b"/><rect x="18" y="31" width="28" height="24" rx="3" fill="#fffbeb"/><text x="32" y="44" text-anchor="middle" font-size="8" font-weight="700" fill="#b45309">SUN</text><text x="32" y="53" text-anchor="middle" font-size="9" font-weight="800" fill="#92400e">5L</text></svg>
+            </div>
+            <div class="wa-card-head">Sunlight Dishwashing Liquid 5L</div>
+            <div class="wa-card-body"><b style="font-size:10px;color:#047857">TZS 18,500</b><br>In stock · 24 available at Dar warehouse</div>
+            <div class="wa-btn primary">Add to order</div>
+          </div>
+
+          <div class="wa-in">Delivery to Kariakoo is <b>TZS 3,000</b>, tomorrow 10:00–14:00. How many bottles?<span class="wa-time">09:42</span></div>
+
+          <div class="wa-card">
+            <div class="wa-btn">2 bottles — TZS 37,000</div>
+            <div class="wa-btn">1 bottle</div>
+            <div class="wa-btn">Ask a question</div>
+          </div>
+        </div>
+        <div class="wa-input"><div class="field">Message</div><div class="circle">＋</div></div>
+      </div></div>
+
+      <div class="wa-cap">
+        <h3><span>2 ·</span> Product &amp; delivery</h3>
+        <p>Native product card. Price, stock and ETA are server reads — the model cannot invent them.</p>
+        <div class="tools"><code>get_product</code><code>check_stock</code><code>get_delivery_quote</code></div>
+      </div>
+    </div>
+
+    <!-- 3 QUOTE -->
+    <div class="wa-unit">
+      <div class="phone"><div class="phone-screen">
+        <div class="wa-status"><span>9:43</span><span class="icons">▮▮▮ ⌁ ▰</span></div>
+        <div class="wa-head">
+          <div class="wa-back">‹</div>
+          <div class="wa-avatar">KH</div>
+          <div class="wa-id"><b>Kariakoo Home &amp; Phone</b><span>online</span></div>
+          <div class="wa-head-icons">⌕ ⋮</div>
+        </div>
+        <div class="wa-chat">
+          <div class="wa-date">TODAY</div>
+          <div class="wa-out">2 bottles, please. Plus Ariel 1kg and the Anker 20W.<span class="wa-time">09:43 ✓✓</span></div>
+
+          <div class="wa-card">
+            <div class="wa-card-head">Quote Q-8821 · v7</div>
+            <div class="wa-card-body">
+              <div class="wa-quote-row"><span>2 × Sunlight 5L</span><b>37,000</b></div>
+              <div class="wa-quote-row"><span>1 × Ariel 1kg</span><b>6,500</b></div>
+              <div class="wa-quote-row"><span>1 × Anker 20W</span><b>25,000</b></div>
+              <div class="wa-quote-row"><span>Delivery · Kariakoo</span><b>3,000</b></div>
+              <div class="wa-quote-row wa-quote-total"><span>Total</span><b>TZS 71,500</b></div>
+            </div>
+            <div class="wa-btn primary">Confirm order</div>
+            <div class="wa-btn">Change items</div>
+          </div>
+
+          <div class="wa-in">Stock is held for <b>30 minutes</b> — quote expires 14:55. Prices include VAT.<span class="wa-time">09:43</span></div>
+          <div class="wa-sys">You tapped <b>Confirm order</b> · quote v7</div>
+        </div>
+        <div class="wa-input"><div class="field">Message</div><div class="circle">＋</div></div>
+      </div></div>
+
+      <div class="wa-cap">
+        <h3><span>3 ·</span> Quote &amp; consent</h3>
+        <p>Totals computed server-side. The button ID binds to this exact quote version; a typed “yes” is clarified.</p>
+        <div class="tools"><code>create_order_draft</code><code>reserve_stock</code><code>confirm_order</code></div>
+      </div>
+    </div>
+
+    <!-- 4 PAYMENT -->
+    <div class="wa-unit">
+      <div class="phone"><div class="phone-screen">
+        <div class="wa-status"><span>9:44</span><span class="icons">▮▮▮ ⌁ ▰</span></div>
+        <div class="wa-head">
+          <div class="wa-back">‹</div>
+          <div class="wa-avatar">KH</div>
+          <div class="wa-id"><b>Kariakoo Home &amp; Phone</b><span>online</span></div>
+          <div class="wa-head-icons">⌕ ⋮</div>
+        </div>
+        <div class="wa-chat">
+          <div class="wa-date">TODAY</div>
+          <div class="wa-in">Order <b>SPK-1042</b> confirmed <span style="color:#16a34a;font-weight:800">✓</span><br>Stock is reserved until 14:55.<span class="wa-time">09:44</span></div>
+
+          <div class="wa-card">
+            <div class="wa-card-head">Pay TZS 71,500</div>
+            <div class="wa-card-body">
+              <div class="wa-pay-box">
+                <div><span>Lipa Namba</span><b>5012345</b></div>
+                <div><span>Reference</span><b>SPK-1042</b></div>
+              </div>
+              <div class="wa-pay-box">
+                <div><span>Paybill</span><b>400200</b></div>
+                <div><span>Account</span><b>SPK-1042</b></div>
+              </div>
+              Pay in your M-Pesa app or USSD. We confirm automatically.
+            </div>
+            <div class="wa-btn primary">Check payment status</div>
+          </div>
+
+          <div class="wa-in">No money is taken in WhatsApp. Spark waits for the verified M-Pesa receipt.<span class="wa-time">09:44</span></div>
+          <div class="wa-card"><div class="wa-btn">Talk to a person</div></div>
+        </div>
+        <div class="wa-input"><div class="field">Message</div><div class="circle">＋</div></div>
+      </div></div>
+
+      <div class="wa-cap">
+        <h3><span>4 ·</span> Payment</h3>
+        <p>No checkout inside WhatsApp. The customer pays by M-Pesa; Spark only records a verified gateway receipt.</p>
+        <div class="tools"><code>create_payment_link</code><code>get_payment_status</code><code>POST /webhooks/mpesa</code></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="foot">
+    <span>Design simulation with representative data · WhatsApp controls final rendering, limits and branding</span>
+    <span>Prices in TZS · pilot number allowlisted · no live payment until the M-Pesa gate passes</span>
+  </footer>
+
+</section>
+</body>
+</html>

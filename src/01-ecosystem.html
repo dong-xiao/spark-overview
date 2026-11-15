@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spark — ecosystem at a glance</title>
+<link rel="stylesheet" href="diagram.css">
+</head>
+<body>
+<section class="slide">
+
+  <header class="slide-head">
+    <div>
+      <div class="eyebrow">Spark · business overview · 1 of 7</div>
+      <h1>One operating brain behind every conversation</h1>
+      <p class="sub">Customers meet Spark on WhatsApp. Spark turns the conversation into a quote, an order, a payment and a delivery — and keeps the CRM, stock and cash in one place.</p>
+    </div>
+    <div class="badge">v1 pilot · Tanzania · TZS</div>
+  </header>
+
+  <div class="eco-grid">
+
+    <!-- customers + storefront -->
+    <div class="eco-col eco-customers">
+      <p class="label">1 · Customers</p>
+
+      <div class="card">
+        <h3>Retail shopper</h3>
+        <p>Arrives from a Facebook or Instagram ad. Wants a price, delivery and a receipt — usually in Swahili, English or Swanglish.</p>
+      </div>
+
+      <div class="card">
+        <h3>Wholesale buyer</h3>
+        <p>Repeat supply. Cares about MOQ, terms and availability. Terms and credit always involve a human.</p>
+      </div>
+
+      <div class="arrow-line" style="align-self:center;margin:4px 0 0"></div>
+
+      <p class="label" style="margin:6px 0 -2px">2 · Storefront</p>
+      <div class="storefront">
+        <h3>WhatsApp — the pilot storefront</h3>
+        <p>One business number. Messages, templates, media and ad referrals all arrive here.</p>
+        <div class="later">Later, same product: Messenger · IG DM · TikTok DM · web · SMS</div>
+      </div>
+    </div>
+
+    <div class="connector">
+      <span class="vtext">verified messages</span>
+      <div class="arrow-line"></div>
+    </div>
+
+    <!-- spark -->
+    <div class="spark-panel">
+      <div class="panel-title">
+        <h2>Spark</h2>
+        <span>one source of truth</span>
+      </div>
+
+      <div class="layer agent">
+        <h4>Conversation + AI agent</h4>
+        <p>Understands the goal, qualifies the buyer, quotes from live data, takes the next authorised step, and explains what happened.</p>
+      </div>
+
+      <div class="core-grid">
+        <div class="core">CRM<span>contacts · leads · tickets</span></div>
+        <div class="core">Commerce<span>catalog · stock · orders</span></div>
+        <div class="core">Payments &amp; billing<span>pay now · bill me</span></div>
+        <div class="core">Fulfilment<span>delivery · dispatch</span></div>
+        <div class="core">Reporting<span>containment · margin</span></div>
+        <div class="core">Reconciliation<span>gateway vs orders</span></div>
+      </div>
+
+      <div class="portal">
+        <div><b>Admin portal + PWA</b><br><span>CEO &amp; Ops dashboards · exception workbench</span></div>
+        <span>spark.inkflow.live</span>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step"><b>Enquiry</b><span>WhatsApp</span></div>
+        <i>→</i>
+        <div class="flow-step"><b>Quote</b><span>live price &amp; stock</span></div>
+        <i>→</i>
+        <div class="flow-step"><b>Order</b><span>consent + hold</span></div>
+        <i>→</i>
+        <div class="flow-step"><b>Payment</b><span>M-Pesa receipt</span></div>
+        <i>→</i>
+        <div class="flow-step"><b>Delivery</b><span>pick · pack · track</span></div>
+        <i>→</i>
+        <div class="flow-step"><b>Ledger</b><span>reconcile &amp; report</span></div>
+      </div>
+
+      <div class="human">
+        <b>Always a human decision</b>
+        <span>refunds</span><span>complaints</span><span>payment disputes</span><span>wholesale &amp; credit</span><span>legal threats</span>
+      </div>
+
+      <div class="layer" style="background:#f8fafc;border-style:dashed">
+        <p><b style="color:#0f172a">Guardrails:</b> server-computed prices · stock held, never promised · payment only on a verified gateway receipt · every state change audited.</p>
+      </div>
+    </div>
+
+    <div class="connector">
+      <span class="vtext">typed adapters</span>
+      <div class="arrow-line both"></div>
+    </div>
+
+    <!-- integrations -->
+    <div class="eco-col eco-providers">
+      <p class="label">4 · Integration points</p>
+      <div class="prov"><span class="dot"></span>WhatsApp Cloud API / BSP</div>
+      <div class="prov"><span class="dot"></span>LLM gateway <span>(LiteLLM)</span></div>
+      <div class="prov"><span class="dot"></span>M-Pesa <span>Lipa Namba + Paybill</span></div>
+      <div class="prov"><span class="dot"></span>Email <span>confirmations · receipts</span></div>
+      <div class="prov"><span class="dot"></span>Courier <span>quotes · tracking</span></div>
+      <div class="prov"><span class="dot"></span>Object storage <span>media · backups</span></div>
+      <div class="prov"><span class="dot"></span>Meta ads <span>attribution</span></div>
+      <div class="prov"><span class="dot"></span>Observability <span>Sentry / OTel</span></div>
+    </div>
+  </div>
+
+  <div class="staff-strip">
+    <div class="strip-head">
+      <b>5 · Staff &amp; stakeholders</b>
+      <span>Humans own the exceptions, the money and the relationship — not every message.</span>
+    </div>
+    <div class="staff-grid">
+      <div class="person"><b>Owner / CEO</b><span>sales · margin · cash · agent performance</span></div>
+      <div class="person"><b>Sales</b><span>wholesale terms · escalations · pipeline</span></div>
+      <div class="person"><b>Support</b><span>complaints · tickets · CSAT</span></div>
+      <div class="person"><b>Warehouse</b><span>stock accuracy · pick · pack · dispatch</span></div>
+      <div class="person"><b>Finance</b><span>payment exceptions · reconciliation · refunds</span></div>
+      <div class="person"><b>Ops lead</b><span>stuck journeys · integration health · rota</span></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>Source: BL-001 PRD revision 3.2 · operating contract · system map</span>
+    <span>Channels and providers are replaceable adapters. Spark is the product.</span>
+  </footer>
+
+</section>
+</body>
+</html>

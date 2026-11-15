@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spark — integration points</title>
+<link rel="stylesheet" href="diagram.css">
+</head>
+<body>
+<section class="slide">
+
+  <header class="slide-head">
+    <div>
+      <div class="eyebrow">Spark · business overview · 3 of 7</div>
+      <h1>Every provider behind one door</h1>
+      <p class="sub">WhatsApp, M-Pesa, the model, email, couriers and storage are adapters around the same hub. Change a provider without rebuilding the product — and see every failure in one place.</p>
+    </div>
+    <div class="badge">Typed ports · one integration hub</div>
+  </header>
+
+  <div class="int-grid">
+
+    <div class="int-col">
+      <p class="label" style="margin-bottom:2px">Inbound</p>
+
+      <div class="int-card">
+        <div class="tag" style="background:#f0f9ff;color:#0369a1">WA</div>
+        <div>
+          <h3>WhatsApp Cloud API / BSP</h3>
+          <p>Messages, templates, media and click-to-WhatsApp ad referrals. Signature and timestamp verified before anything is trusted.</p>
+        </div>
+      </div>
+
+      <div class="int-card">
+        <div class="tag" style="background:#f0f9ff;color:#0369a1">AD</div>
+        <div>
+          <h3>Meta ads · Facebook · Instagram</h3>
+          <p>Records which campaign or post created the conversation, so sales can be attributed to spend.</p>
+        </div>
+      </div>
+
+      <div class="int-card">
+        <div class="tag" style="background:#f0f9ff;color:#0369a1">WH</div>
+        <div>
+          <h3>Payment &amp; delivery webhooks</h3>
+          <p>Verified M-Pesa receipts and courier status updates close the loop — matched exactly, never inferred from a screenshot.</p>
+        </div>
+      </div>
+
+      <div class="int-note pin" style="grid-template-columns:1fr">
+        <div class="note"><b>Pilot boundary:</b> WhatsApp first. Messenger, Instagram DM, TikTok DM, web and SMS reuse the same channel contract later — they are not a rewrite.</div>
+      </div>
+    </div>
+
+    <div class="h-arrow"></div>
+
+    <div class="hub">
+      <div class="hub-eyebrow">Integration hub</div>
+      <h2>One door for every provider</h2>
+      <p>verify → dedupe → normalise → act → deliver, with one audit trail and one health view.</p>
+      <div class="hub-grid">
+        <div>Webhook inbox<span>durable, replayable</span></div>
+        <div>Outbound outbox<span>idempotent commands</span></div>
+        <div>Retry &amp; breaker<span>bounded, jittered</span></div>
+        <div>DLQ &amp; alerts<span>nothing dropped silently</span></div>
+      </div>
+
+      <div class="hub-contract">
+        <div class="hub-contract-label">The adapter contract — five methods</div>
+        <div><code>capabilities()</code><span>what the provider supports</span></div>
+        <div><code>verify_inbound()</code><span>signature, timestamp, replay</span></div>
+        <div><code>normalize_inbound()</code><span>one canonical event</span></div>
+        <div><code>send()</code><span>idempotent outbound command</span></div>
+        <div><code>health()</code><span>reachability and credentials</span></div>
+      </div>
+    </div>
+
+    <div class="h-arrow"></div>
+
+    <div class="int-col">
+      <p class="label" style="margin-bottom:2px">Outbound · system of record stays local</p>
+
+      <div class="int-card">
+        <div class="tag" style="background:#f5f3ff;color:#6d28d9">MP</div>
+        <div>
+          <h3>M-Pesa — Lipa Namba + Paybill</h3>
+          <p>Payment request, status and verified receipt. Both formats are built from day one; a paid order waits for one approved live account.</p>
+        </div>
+      </div>
+
+      <div class="int-card">
+        <div class="tag" style="background:#f5f3ff;color:#6d28d9">LLM</div>
+        <div>
+          <h3>LiteLLM gateway</h3>
+          <p>One route to models, with pinned versions and fallback. The domain never imports a vendor SDK; prompts and evals are versioned.</p>
+        </div>
+      </div>
+
+      <div class="int-card">
+        <div class="tag" style="background:#f5f3ff;color:#6d28d9">EM</div>
+        <div>
+          <h3>Email</h3>
+          <p>Order confirmations, invoices and receipts. Template-only money messages with server-built variables.</p>
+        </div>
+      </div>
+
+      <div class="int-card">
+        <div class="tag" style="background:#f5f3ff;color:#6d28d9">SH</div>
+        <div>
+          <h3>Courier / shipping</h3>
+          <p>Delivery quote, dispatch and tracking. Manual fallback when a carrier is down or a zone is unknown.</p>
+        </div>
+      </div>
+
+      <div class="int-card">
+        <div class="tag" style="background:#f5f3ff;color:#6d28d9">ST</div>
+        <div>
+          <h3>Object storage</h3>
+          <p>Product images, chat media, exports and backups in af-south-1.</p>
+        </div>
+      </div>
+
+      <div class="int-card">
+        <div class="tag" style="background:#f5f3ff;color:#6d28d9">OB</div>
+        <div>
+          <h3>Observability</h3>
+          <p>Errors, traces, metrics and alerts with PII redaction and correlation IDs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="guarantees">
+    <b>Every external call</b>
+    <ul>
+      <li>timeout</li>
+      <li>idempotency key</li>
+      <li>bounded retry with jitter</li>
+      <li>circuit breaker</li>
+      <li>dead-letter queue</li>
+      <li>per-provider health &amp; lag</li>
+    </ul>
+  </div>
+
+  <div class="int-note">
+    <div class="note"><b>Swap without a rebuild.</b> A new BSP, payment gateway or courier is an adapter plus configuration. Domain logic, audit and reporting stay intact.</div>
+    <div class="note"><b>No fabricated state.</b> A timeout is a timeout. An unknown payment stays unknown until reconciled; the customer gets a safe fallback, never an invented answer.</div>
+    <div class="note"><b>Commerce Manager is a projection only.</b> Local Postgres stays authoritative for price and stock; Meta never overwrites live inventory.</div>
+  </div>
+
+  <footer class="foot">
+    <span>Source: BL-001 PRD §6 · system map §6 · ADR-SPARK-005 (data residency)</span>
+    <span>Production data and backups hosted in South Africa · PDPA cross-border assessment recorded.</span>
+  </footer>
+
+</section>
+</body>
+</html>

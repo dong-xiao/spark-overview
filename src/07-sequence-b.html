@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spark — sequence, payment to handoff</title>
+<link rel="stylesheet" href="diagram.css">
+</head>
+<body>
+<section class="slide seq-slide">
+
+  <header class="slide-head">
+    <div>
+      <div class="eyebrow">Spark · business overview · 7 of 7</div>
+      <h1>Payment, delivery and the human exception</h1>
+      <p class="sub">Gateway and courier webhooks are system-principal: handlers call <code>match_receipt</code> and <code>record_carrier_status</code>, never the model. Refunds, complaints and disputes still leave the AI.</p>
+    </div>
+    <div class="badge">Target design · 19 numbered calls · 2 external events</div>
+  </header>
+
+  <svg id="seq" role="img" aria-label="Sequence diagram: payment callback, fulfilment, questions and handoff"></svg>
+
+  <footer class="foot">
+    <span>Solid = call · dashed = return · amber = external event · system tools run in handlers, not the model</span>
+    <span>Tool names match <code>contracts/agent-tool-registry.v1.json</code> · no runtime evidence claimed</span>
+  </footer>
+
+</section>
+
+<script src="sequence.js"></script>
+<script>
+renderSequence(document.getElementById("seq"), {
+  width: 1488,
+  rowH: 28,
+  actors: [
+    { id: "C",  x: 100,    color: "#b45309", label: "Customer", sub: "WhatsApp app" },
+    { id: "WA", x: 357.6,  color: "#047857", label: "WhatsApp", sub: "Cloud API · BSP" },
+    { id: "CH", x: 615.2,  color: "#0369a1", label: "Channel adapter", sub: "verify · dedupe · send" },
+    { id: "AG", x: 872.8,  color: "#6d28d9", label: "Conversation + agent", sub: "state · tools · copy" },
+    { id: "CO", x: 1130.4, color: "#0f766e", label: "Commerce + CRM", sub: "orders · stock · policy" },
+    { id: "PY", x: 1388,   color: "#be123c", label: "Payments + fulfilment", sub: "M-Pesa · courier · tickets" }
+  ],
+  groups: [
+    {
+      title: "4 · PAYMENT CALLBACK",
+      hint: "gateway truth · exact match only",
+      rows: [
+        { from: "C",  to: "CO", note: true, label: "Customer pays TZS 71,500 in the M-Pesa app or USSD — no money moves inside WhatsApp" },
+        { from: "CH", to: "CO", note: true, label: "M-Pesa → POST /webhooks/mpesa · signature verified · event deduped · receipt persisted" },
+        { from: "CH", to: "PY", label: "match_receipt(receipt_id) · exact amount, account, ref" },
+        { from: "PY", to: "PY", label: "commit stock · release hold · order paid" },
+        { from: "PY", to: "AG", label: "SPK-1042 paid · receipt PDF ready", dashed: true },
+        { from: "AG", to: "C",  label: "send_receipt + packing notice · via adapter" }
+      ]
+    },
+    {
+      title: "5 · FULFILMENT",
+      hint: "carrier status arrives by webhook",
+      rows: [
+        { from: "AG", to: "PY", label: "create_fulfillment_task(order)" },
+        { from: "CH", to: "PY", note: true, label: "Piki Dar → POST /webhooks/carrier · signature verified · event deduped" },
+        { from: "CH", to: "PY", label: "record_carrier_status(shipment_id, event_ref)" },
+        { from: "PY", to: "AG", label: "out_for_delivery · TRK-88214 · ETA 10:00–14:00", dashed: true },
+        { from: "AG", to: "C",  label: "send_tracking_notice + [Track order] · via adapter" }
+      ]
+    },
+    {
+      title: "6 · QUESTIONS AND HANDOFF",
+      hint: "policy answers · AI pauses for refunds",
+      rows: [
+        { from: "C",  to: "WA", label: "“Where is my order?” · “Return policy?”" },
+        { from: "WA", to: "CH", label: "Signed webhook · two messages" },
+        { from: "CH", to: "AG", label: "verify → dedupe → conversation turn" },
+        { from: "AG", to: "CO", label: "get_order_status · get_business_policy" },
+        { from: "CO", to: "AG", label: "out_for_delivery · returns policy v3", dashed: true },
+        { from: "AG", to: "C",  label: "reply: status + policy + [Talk to a person]" },
+        { from: "C",  to: "WA", label: "Tap Talk to a person" },
+        { from: "WA", to: "CH", label: "Signed webhook · button reply" },
+        { from: "CH", to: "AG", label: "handoff intent · AI paused" },
+        { from: "AG", to: "PY", label: "handoff → create_ticket(T-4412) · 15-min SLA" },
+        { from: "PY", to: "C",  label: "Asha joins · summary + order facts · via adapter" }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

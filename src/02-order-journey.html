@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spark — the journey of one order</title>
+<link rel="stylesheet" href="diagram.css">
+</head>
+<body>
+<section class="slide">
+
+  <header class="slide-head">
+    <div>
+      <div class="eyebrow">Spark · business overview · 2 of 7</div>
+      <h1>One order, seven steps — and who acts at each</h1>
+      <p class="sub">The AI runs the routine path end to end. People are pulled in for money, exceptions and protected decisions — with the full context already prepared.</p>
+    </div>
+    <div class="badge">Retail journey · pay now or bill me</div>
+  </header>
+
+  <div class="journey-wrap">
+    <div class="journey">
+
+      <div class="corner"></div>
+      <div class="stage"><i>1</i>Discover</div>
+      <div class="stage"><i>2</i>Qualify &amp; quote</div>
+      <div class="stage"><i>3</i>Confirm</div>
+      <div class="stage"><i>4</i>Pay</div>
+      <div class="stage"><i>5</i>Verify</div>
+      <div class="stage"><i>6</i>Fulfil</div>
+      <div class="stage"><i>7</i>Close</div>
+
+      <div class="lane customer">Customer</div>
+      <div class="cell customer">Taps a Facebook / Instagram ad, or messages the business number.</div>
+      <div class="cell customer">Asks in Swahili, English or Swanglish; shares quantity, variant and delivery area.</div>
+      <div class="cell customer">Accepts one exact quote version and chooses <b>pay now</b> or <b>bill me</b>.</div>
+      <div class="cell customer">Pays by M-Pesa, or receives an invoice with a due date.</div>
+      <div class="cell customer">Gets a receipt and status updates. A screenshot is never proof of payment.</div>
+      <div class="cell customer">Receives the goods; courier or warehouse records delivery.</div>
+      <div class="cell customer">A reorder starts a new journey at today’s price and stock.</div>
+
+      <div class="lane ai">Spark AI agent</div>
+      <div class="cell ai">Verifies the webhook, removes duplicates, opens a scoped contact and journey.</div>
+      <div class="cell ai">Reads live catalog, price list, stock and delivery zones. <b>No invented facts.</b></div>
+      <div class="cell ai">Creates a reversible draft and a time-limited stock hold. Totals are computed server-side.</div>
+      <div class="cell ai">Requests exactly one payment from a live approved account — or issues one invoice.</div>
+      <div class="cell ai">Matches exact amount, account and order. Commits stock once, then marks paid.</div>
+      <div class="cell ai">Sends permitted status notices and raises one fulfilment task.</div>
+      <div class="cell ai">Reconciles, reports containment and cost, and closes the journey.</div>
+
+      <div class="lane staff">Staff — only when needed</div>
+      <div class="cell staff merged">Protected decisions and missing facts come here: wholesale terms, credit, discounts above the 5% cap, identity recovery. The handoff carries a summary, a ticket and an SLA.</div>
+      <div class="cell staff">Bill-me eligibility stays deterministic; finance sets any credit decision.</div>
+      <div class="cell staff">Finance resolves partial, excess, late or mismatched receipts. Nothing auto-ships.</div>
+      <div class="cell staff">Warehouse records the physical pick, pack and dispatch.</div>
+      <div class="cell staff">Ops watches stuck journeys; finance signs off reconciliation.</div>
+
+      <div class="lane provider">Provider</div>
+      <div class="cell provider">WhatsApp Cloud API / BSP</div>
+      <div class="cell provider"><span class="soft">—</span></div>
+      <div class="cell provider"><span class="soft">—</span></div>
+      <div class="cell provider">M-Pesa Lipa Namba or Paybill</div>
+      <div class="cell provider">Verified gateway webhook — not a screenshot</div>
+      <div class="cell provider">Courier quote, dispatch and tracking</div>
+      <div class="cell provider">Daily settlement report</div>
+
+      <div class="lane proof last-row">Proof recorded</div>
+      <div class="cell proof last-row">Journey, consent scope and source</div>
+      <div class="cell proof last-row">Quote version, price and expiry</div>
+      <div class="cell proof last-row">Order snapshot and stock hold</div>
+      <div class="cell proof last-row">One payment attempt and reference</div>
+      <div class="cell proof last-row">Exact receipt match and stock commit</div>
+      <div class="cell proof last-row">Dispatch and delivery record</div>
+      <div class="cell proof last-row">Reconciliation, cost and CSAT</div>
+    </div>
+
+    <div class="callouts">
+      <div class="callout">
+        <b>80% at scale</b>
+        <p>Scale target: ≥80% containment by month 6. The pilot gate is ≥50% and zero critical errors — measured on business steps, not chat silence.</p>
+      </div>
+      <div class="callout">
+        <b>Humans stay on the hook</b>
+        <p>Refunds, complaints, payment disputes, wholesale/credit and legal threats always hand off. On-call: under 15 min in hours, under 30 min otherwise.</p>
+      </div>
+      <div class="callout">
+        <b>Money is never assumed</b>
+        <p>No order is paid without an exact verified gateway receipt. No stock is committed on a promise, a screenshot or a model claim.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>Source: BL-001 PRD §6A journeys · operating contract · telemetry</span>
+    <span>Bill-me: stock is not held until payment. Nothing ships before payment unless finance records a credit decision.</span>
+  </footer>
+
+</section>
+</body>
+</html>

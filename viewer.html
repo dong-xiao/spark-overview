@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewer — Spark business overview</title>
+<meta name="description" content="Full-screen viewer for the seven Spark partner visuals.">
+<link rel="canonical" href="https://dong-xiao.github.io/spark-overview/viewer.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="viewer-page">
+
+<div class="viewer-bar">
+  <a class="brand brand-dark" href="index.html" aria-label="Back to the Spark business overview">
+    <svg width="27" height="27" viewBox="0 0 27 27" aria-hidden="true">
+      <rect width="27" height="27" rx="7.5" fill="#047857"/>
+      <path d="M13.5 5.2l2 5.3 5.3 2-5.3 2-2 5.3-2-5.3-5.3-2 5.3-2z" fill="#fff"/>
+    </svg>
+    <span>Spark</span>
+    <em>Viewer</em>
+  </a>
+
+  <div class="viewer-title">
+    <b id="title">One operating brain behind every conversation</b>
+    <span id="subtitle">1 of 7 · Ecosystem</span>
+  </div>
+
+  <div class="viewer-controls">
+    <button id="prev" type="button" aria-label="Previous visual" title="Previous (←)">‹</button>
+    <button id="next" type="button" aria-label="Next visual" title="Next (→)">›</button>
+    <button id="zoom" type="button" aria-label="Toggle actual size" title="Toggle actual size" aria-pressed="false">1:1</button>
+    <select id="picker" aria-label="Choose a visual"></select>
+    <a class="viewer-link" id="raw" href="#" target="_blank" rel="noopener">HTML</a>
+    <a class="viewer-link" id="png" href="#" target="_blank" rel="noopener">PNG</a>
+    <a class="viewer-link viewer-extra" href="readme.html">Brief</a>
+    <a class="viewer-link viewer-extra" href="out/spark-business-overview.pdf">PDF</a>
+  </div>
+</div>
+
+<div class="stage-wrap" id="stage-wrap">
+  <div id="stage">
+    <iframe id="frame" title="Spark visual" scrolling="no"></iframe>
+  </div>
+</div>
+
+<div class="viewer-foot">
+  <span id="dots" class="dots" role="navigation" aria-label="Visuals"></span>
+  <span class="hint">Use ← → to move between visuals · <a href="index.html">back to overview</a></span>
+</div>
+
+<script>
+const slides = [
+  { id: "01-ecosystem",           tag: "Ecosystem",         title: "One operating brain behind every conversation" },
+  { id: "02-order-journey",       tag: "Order journey",     title: "One order, seven steps — and who acts at each" },
+  { id: "03-integrations",        tag: "Integrations",      title: "Every provider behind one door" },
+  { id: "04-whatsapp-screens-a",  tag: "Customer UI 1–4",   title: "Inside the customer's WhatsApp — browse, quote, pay" },
+  { id: "05-whatsapp-screens-b",  tag: "Customer UI 5–8",   title: "…then payment, delivery and the human exception" },
+  { id: "06-sequence-a",          tag: "Backend · 22 calls", title: "From “browse” to a confirmed order" },
+  { id: "07-sequence-b",          tag: "Backend · 19 calls", title: "Payment, delivery and the human exception" },
+];
+
+const frame = document.getElementById("frame");
+const stage = document.getElementById("stage");
+const wrap = document.getElementById("stage-wrap");
+const title = document.getElementById("title");
+const subtitle = document.getElementById("subtitle");
+const picker = document.getElementById("picker");
+const raw = document.getElementById("raw");
+const png = document.getElementById("png");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+const zoom = document.getElementById("zoom");
+const dots = document.getElementById("dots");
+
+slides.forEach((slide, index) => {
+  const option = document.createElement("option");
+  option.value = String(index + 1);
+  option.textContent = `${index + 1}. ${slide.title}`;
+  picker.appendChild(option);
+
+  const dot = document.createElement("a");
+  dot.href = `#${index + 1}`;
+  dot.className = "dot";
+  dot.setAttribute("aria-label", `Visual ${index + 1}: ${slide.title}`);
+  dot.textContent = String(index + 1);
+  dots.appendChild(dot);
+});
+
+let current = 1;
+let zoomed = false;
+
+function indexFromHash() {
+  const value = window.location.hash.replace("#", "").trim();
+  const byNumber = Number.parseInt(value, 10);
+  if (Number.isInteger(byNumber) && byNumber >= 1 && byNumber <= slides.length) return byNumber;
+  const byId = slides.findIndex((slide) => slide.id === value);
+  return byId >= 0 ? byId + 1 : 1;
+}
+
+function fit() {
+  if (zoomed) {
+    stage.style.width = "1600px";
+    stage.style.height = "1000px";
+    frame.style.transform = "scale(1)";
+    return;
+  }
+
+  const style = getComputedStyle(wrap);
+  const availableWidth = wrap.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  const availableHeight = wrap.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+  const scale = Math.min(availableWidth / 1600, availableHeight / 1000);
+  stage.style.width = `${Math.floor(1600 * scale)}px`;
+  stage.style.height = `${Math.floor(1000 * scale)}px`;
+  frame.style.transform = `scale(${scale})`;
+}
+
+function show (number, updateHash = true) {
+  current = Math.min(Math.max(number, 1), slides.length);
+  const slide = slides[current - 1];
+
+  if (frame.dataset.slide !== slide.id) {
+    frame.src = `src/${slide.id}.html`;
+    frame.dataset.slide = slide.id;
+    frame.title = `Visual ${current}: ${slide.title}`;
+  }
+  title.textContent = slide.title;
+  subtitle.textContent = `${current} of ${slides.length} · ${slide.tag}`;
+  picker.value = String(current);
+  raw.href = `src/${slide.id}.html`;
+  png.href = `out/${slide.id}.png`;
+  prev.disabled = current === 1;
+  next.disabled = current === slides.length;
+
+  dots.querySelectorAll(".dot").forEach((dot, index) => {
+    dot.classList.toggle("active", index + 1 === current);
+    dot.setAttribute("aria-current", index + 1 === current ? "true" : "false");
+  });
+
+  if (updateHash) {
+    history.replaceState(null, "", `#${current}`);
+  }
+}
+
+prev.addEventListener("click", () => show(current - 1));
+next.addEventListener("click", () => show(current + 1));
+picker.addEventListener("change", () => show(Number(picker.value)));
+
+zoom.addEventListener("click", () => {
+  zoomed = !zoomed;
+  document.body.classList.toggle("zoomed", zoomed);
+  zoom.textContent = zoomed ? "Fit" : "1:1";
+  zoom.setAttribute("aria-pressed", String(zoomed));
+  fit();
+});
+
+window.addEventListener("keydown", (event) => {
+  if (event.target instanceof HTMLSelectElement) return;
+  if (event.key === "ArrowLeft") { event.preventDefault(); show(current - 1); }
+  if (event.key === "ArrowRight") { event.preventDefault(); show(current + 1); }
+  if (event.key === "Home") { event.preventDefault(); show(1); }
+  if (event.key === "End") { event.preventDefault(); show(slides.length); }
+});
+
+window.addEventListener("hashchange", () => show(indexFromHash(), false));
+window.addEventListener("resize", fit);
+
+fit();
+show(indexFromHash(), false);
+</script>
+
+</body>
+</html>

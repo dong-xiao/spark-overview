@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spark — sequence, catalog to confirmed order</title>
+<link rel="stylesheet" href="diagram.css">
+</head>
+<body>
+<section class="slide seq-slide">
+
+  <header class="slide-head">
+    <div>
+      <div class="eyebrow">Spark · business overview · 6 of 7</div>
+      <h1>From “browse” to a confirmed order</h1>
+      <p class="sub">Each WhatsApp tap becomes a signed webhook. Reads are server-issued; only the customer’s v7 confirmation writes an order. Every reply leaves through the channel adapter.</p>
+    </div>
+    <div class="badge">Target design · 22 numbered calls</div>
+  </header>
+
+  <svg id="seq" role="img" aria-label="Sequence diagram: catalog, product, quote and confirmation"></svg>
+
+  <footer class="foot">
+    <span>Solid = call · dashed = return · amber = external event · numbers are referenced in the deck README</span>
+    <span>Tool names match <code>contracts/agent-tool-registry.v1.json</code> · no runtime evidence claimed</span>
+  </footer>
+
+</section>
+
+<script src="sequence.js"></script>
+<script>
+renderSequence(document.getElementById("seq"), {
+  width: 1488,
+  rowH: 28,
+  actors: [
+    { id: "C",  x: 100,    color: "#b45309", label: "Customer", sub: "WhatsApp app" },
+    { id: "WA", x: 357.6,  color: "#047857", label: "WhatsApp", sub: "Cloud API · BSP" },
+    { id: "CH", x: 615.2,  color: "#0369a1", label: "Channel adapter", sub: "verify · dedupe · send" },
+    { id: "AG", x: 872.8,  color: "#6d28d9", label: "Conversation + agent", sub: "state · tools · copy" },
+    { id: "CO", x: 1130.4, color: "#0f766e", label: "Commerce + CRM", sub: "catalog · stock · orders" },
+    { id: "PY", x: 1388,   color: "#be123c", label: "Payments", sub: "links · gateway status" }
+  ],
+  groups: [
+    {
+      title: "1 · CATALOG AND PRODUCT",
+      hint: "read-only tools · every figure server-issued",
+      rows: [
+        { from: "C",  to: "WA", label: "Tap “Browse products” · button reply" },
+        { from: "WA", to: "CH", label: "Signed webhook · inbound message" },
+        { from: "CH", to: "AG", label: "verify_inbound → dedupe → normalize" },
+        { from: "AG", to: "CO", label: "search_products · get_product · check_stock" },
+        { from: "CO", to: "AG", label: "TZS 18,500 · 24 in stock", dashed: true },
+        { from: "AG", to: "CO", label: "get_delivery_quote(Kariakoo)" },
+        { from: "CO", to: "AG", label: "TZS 3,000 · tomorrow 10:00–14:00", dashed: true },
+        { from: "AG", to: "C",  label: "send product_list + text fallback · via adapter" }
+      ]
+    },
+    {
+      title: "2 · QUOTE AND CONSENT",
+      hint: "version-bound write · customer taps v7",
+      rows: [
+        { from: "C",  to: "WA", label: "“2 × Sunlight 5L + 1 × Ariel + 1 × Anker 20W”" },
+        { from: "WA", to: "CH", label: "Signed webhook · inbound message" },
+        { from: "CH", to: "AG", label: "verify → dedupe → conversation turn" },
+        { from: "AG", to: "CO", label: "create_order_draft · reserve_stock(30m)" },
+        { from: "CO", to: "AG", label: "Quote Q-8821 v7 · TZS 71,500 · hold 30m", dashed: true },
+        { from: "AG", to: "C",  label: "send quote + [Confirm order v7] · via adapter" },
+        { from: "C",  to: "WA", label: "Tap Confirm order · quote v7" },
+        { from: "WA", to: "CH", label: "Signed webhook · button reply" },
+        { from: "CH", to: "AG", label: "verify button ID + quote version" },
+        { from: "AG", to: "CO", label: "confirm_order(quote v7)" },
+        { from: "CO", to: "AG", label: "Order SPK-1042 · pending_payment", dashed: true }
+      ]
+    },
+    {
+      title: "3 · PAYMENT SETUP",
+      hint: "money stays outside WhatsApp",
+      rows: [
+        { from: "AG", to: "PY", label: "create_payment_link(order, consent)" },
+        { from: "PY", to: "AG", label: "Lipa Namba 5012345 · Paybill 400200", dashed: true },
+        { from: "AG", to: "C",  label: "send pay instructions · ref SPK-1042 · via adapter" }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spark — WhatsApp storefront, screens 5–8</title>
+<link rel="stylesheet" href="diagram.css">
+</head>
+<body>
+<section class="slide">
+
+  <header class="slide-head">
+    <div>
+      <div class="eyebrow">Spark · business overview · 5 of 7</div>
+      <h1>…then payment, delivery and the human exception</h1>
+      <p class="sub">The same WhatsApp thread continues. Gateway and courier callbacks move the order forward; the AI never confirms money, approves a refund or invents a policy.</p>
+    </div>
+    <div class="badge">Same thread · no re-entry</div>
+  </header>
+
+  <div class="wa-row">
+
+    <!-- 5 PAID + RECEIPT -->
+    <div class="wa-unit">
+      <div class="phone"><div class="phone-screen">
+        <div class="wa-status"><span>14:32</span><span class="icons">▮▮▮ ⌁ ▰</span></div>
+        <div class="wa-head">
+          <div class="wa-back">‹</div>
+          <div class="wa-avatar">KH</div>
+          <div class="wa-id"><b>Kariakoo Home &amp; Phone</b><span>online</span></div>
+          <div class="wa-head-icons">⌕ ⋮</div>
+        </div>
+        <div class="wa-chat">
+          <div class="wa-date">TODAY</div>
+          <div class="wa-sys">Verified M-Pesa webhook · matching amount, account and order</div>
+          <div class="wa-in">Payment received <span style="color:#16a34a;font-weight:800">✓</span><br><b>TZS 71,500</b> · M-Pesa ref QGJ7X2K9LM<br><span style="color:#667781">14:32 · exact match to order SPK-1042</span><span class="wa-time">14:32</span></div>
+
+          <div class="wa-card">
+            <div class="wa-card-body" style="padding-top:7px">
+              <div class="wa-doc">
+                <div class="pdf">PDF</div>
+                <div><b>SPK-1042-receipt.pdf</b><span>84 kB · official receipt</span></div>
+              </div>
+            </div>
+            <div class="wa-btn">Open receipt</div>
+          </div>
+
+          <div class="wa-sys">Order SPK-1042 · <b>Paid</b> → <b>Packing</b></div>
+          <div class="wa-in">We’re packing your order now. You’ll get a message when it leaves the warehouse.<span class="wa-time">14:33</span></div>
+          <div class="wa-sys">Packed 15:10 · awaiting courier pickup</div>
+          <div class="wa-in">Courier assigned: <b>Piki Dar</b>. Pickup tomorrow at 08:00.<span class="wa-time">15:12</span></div>
+        </div>
+        <div class="wa-input"><div class="field">Message</div><div class="circle">＋</div></div>
+      </div></div>
+
+      <div class="wa-cap">
+        <h3><span>5 ·</span> Receipt</h3>
+        <p>Exact amount, account and order matched before stock is committed. A receipt is persisted, never re-typed.</p>
+        <div class="tools"><code>match_receipt</code><code>commit_stock</code><code>send_receipt</code></div>
+      </div>
+    </div>
+
+    <!-- 6 SHIPPING -->
+    <div class="wa-unit">
+      <div class="phone"><div class="phone-screen">
+        <div class="wa-status"><span>08:40</span><span class="icons">▮▮▮ ⌁ ▰</span></div>
+        <div class="wa-head">
+          <div class="wa-back">‹</div>
+          <div class="wa-avatar">KH</div>
+          <div class="wa-id"><b>Kariakoo Home &amp; Phone</b><span>online</span></div>
+          <div class="wa-head-icons">⌕ ⋮</div>
+        </div>
+        <div class="wa-chat">
+          <div class="wa-date">TOMORROW</div>
+          <div class="wa-sys">Picked up by Piki Dar · 08:10</div>
+          <div class="wa-in">Good morning Neema! Your order is out for delivery.<span class="wa-time">08:40</span></div>
+
+          <div class="wa-card">
+            <div class="wa-card-head">Piki Dar · TRK-88214</div>
+            <div class="wa-card-body">2 × Sunlight 5L · 1 × Ariel 1kg · 1 × Anker 20W<br><b>ETA today 10:00–14:00</b><br>Deliver to: Kariakoo, Dar es Salaam</div>
+            <div class="wa-btn primary">Track order</div>
+          </div>
+
+          <div class="wa-sys">Delivered 11:25 · received by Neema</div>
+          <div class="wa-in">Thank you! How did we do?<span class="wa-time">11:26</span></div>
+          <div class="wa-card">
+            <div class="wa-btn">5 — Excellent</div>
+            <div class="wa-btn">4 — Good</div>
+            <div class="wa-btn">Something was wrong</div>
+          </div>
+        </div>
+        <div class="wa-input"><div class="field">Message</div><div class="circle">＋</div></div>
+      </div></div>
+
+      <div class="wa-cap">
+        <h3><span>6 ·</span> Shipping &amp; CSAT</h3>
+        <p>Courier webhooks update the order. “Where is my order?” is a scoped read, never a guess.</p>
+        <div class="tools"><code>create_fulfillment_task</code><code>record_carrier_status</code><code>get_order_status</code></div>
+      </div>
+    </div>
+
+    <!-- 7 Q&A -->
+    <div class="wa-unit">
+      <div class="phone"><div class="phone-screen">
+        <div class="wa-status"><span>11:31</span><span class="icons">▮▮▮ ⌁ ▰</span></div>
+        <div class="wa-head">
+          <div class="wa-back">‹</div>
+          <div class="wa-avatar">KH</div>
+          <div class="wa-id"><b>Kariakoo Home &amp; Phone</b><span>online</span></div>
+          <div class="wa-head-icons">⌕ ⋮</div>
+        </div>
+        <div class="wa-chat">
+          <div class="wa-date">TODAY</div>
+          <div class="wa-in">Hi Neema, how can I help today?<span class="wa-time">11:30</span></div>
+          <div class="wa-out">What is your return policy for a charger?<span class="wa-time">11:31 ✓✓</span></div>
+
+          <div class="wa-in">Unopened chargers can be returned within <b>7 days</b> with the receipt. Opened items carry the manufacturer’s warranty.<span class="wa-time">11:31</span></div>
+          <div class="wa-sys">Answered from Returns policy · v3</div>
+
+          <div class="wa-card">
+            <div class="wa-card-head">Returns policy · v3</div>
+            <div class="wa-card-body">7-day returns on unopened items · warranty on opened items · refunds to the original payment method.</div>
+            <div class="wa-btn">View full policy</div>
+          </div>
+
+          <div class="wa-card">
+            <div class="wa-btn">Start a return</div>
+            <div class="wa-btn">Talk to a person</div>
+          </div>
+          <div class="wa-out">Do you deliver to Mikocheni?<span class="wa-time">11:32 ✓✓</span></div>
+          <div class="wa-in">Yes — Mikocheni is <b>TZS 5,000</b>, same-day if ordered before 12:00.<span class="wa-time">11:32</span></div>
+        </div>
+        <div class="wa-input"><div class="field">Message</div><div class="circle">＋</div></div>
+      </div></div>
+
+      <div class="wa-cap">
+        <h3><span>7 ·</span> Q&amp;A</h3>
+        <p>Answers come from the published, versioned policy — not model memory. A return is a human decision.</p>
+        <div class="tools"><code>get_business_policy</code><code>get_order_status</code></div>
+      </div>
+    </div>
+
+    <!-- 8 HANDOFF -->
+    <div class="wa-unit">
+      <div class="phone"><div class="phone-screen">
+        <div class="wa-status"><span>11:33</span><span class="icons">▮▮▮ ⌁ ▰</span></div>
+        <div class="wa-head">
+          <div class="wa-back">‹</div>
+          <div class="wa-avatar">KH</div>
+          <div class="wa-id"><b>Kariakoo Home &amp; Phone</b><span>online</span></div>
+          <div class="wa-head-icons">⌕ ⋮</div>
+        </div>
+        <div class="wa-chat">
+          <div class="wa-sys">Connecting you to a support agent…</div>
+          <div class="wa-sys">Asha joined · AI paused · ticket T-4412 · 15-min SLA</div>
+          <div class="wa-in">Hi Neema, this is Asha. I can see order SPK-1042 and the charger details. I can approve the return — would you like a replacement or a refund?<span class="wa-time">11:33</span></div>
+          <div class="wa-out">Refund, please.<span class="wa-time">11:34 ✓✓</span></div>
+          <div class="wa-in">Done. <b>TZS 25,000</b> will be refunded to your M-Pesa within 1 business day. You’ll get a receipt.<span class="wa-time">11:35</span></div>
+          <div class="wa-sys">Ticket T-4412 · <b>resolved</b> · refund recorded by staff</div>
+          <div class="wa-in">Asante, Neema. Your ticket is closed — reply here if anything changes.<span class="wa-time">11:36</span></div>
+        </div>
+        <div class="wa-input"><div class="field">Message</div><div class="circle">＋</div></div>
+      </div></div>
+
+      <div class="wa-cap">
+        <h3><span>8 ·</span> Human handoff</h3>
+        <p>The AI stops speaking. Staff get the summary, verified facts and SLA; resume happens only after a recorded decision.</p>
+        <div class="tools"><code>handoff</code><code>create_ticket</code><code>propose_staff_action</code></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="foot">
+    <span>Design simulation with representative data · WhatsApp controls final rendering, limits and branding</span>
+    <span>Refunds, complaints and payment disputes always leave the AI · staff decision is audited</span>
+  </footer>
+
+</section>
+</body>
+</html>

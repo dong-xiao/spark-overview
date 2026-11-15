@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spark for business partners — Spark business overview</title>
+<meta name="description" content="The partner brief behind the seven Spark visuals: customers, order journey, integrations, WhatsApp simulations, sequence flows and pilot gates.">
+<link rel="canonical" href="https://dong-xiao.github.io/spark-overview/readme.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Spark for business partners">
+<meta property="og:description" content="The partner brief behind the seven Spark visuals.">
+<meta property="og:url" content="https://dong-xiao.github.io/spark-overview/readme.html">
+<meta property="og:image" content="https://dong-xiao.github.io/spark-overview/out/thumbs/04-whatsapp-screens-a.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Spark business overview home">
+      <svg width="27" height="27" viewBox="0 0 27 27" aria-hidden="true">
+        <rect width="27" height="27" rx="7.5" fill="#047857"/>
+        <path d="M13.5 5.2l2 5.3 5.3 2-5.3 2-2 5.3-2-5.3-5.3-2 5.3-2z" fill="#fff"/>
+      </svg>
+      <span>Spark</span>
+      <em>Business overview</em>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="hide-sm" href="index.html#visuals">Visuals</a>
+      <a href="readme.html" aria-current="page">Brief</a>
+      <a href="viewer.html">Viewer</a>
+      <a class="btn btn-primary btn-sm" href="out/spark-business-overview.pdf">Deck PDF</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="readme-wrap">
+    <div class="readme-top">
+      <a href="index.html">← Back to overview</a>
+      <div class="links">
+        <a href="viewer.html">Open the viewer</a>
+        <a href="README.md">Markdown</a>
+        <a href="out/spark-business-overview.pdf">PDF</a>
+      </div>
+    </div>
+
+    <article class="prose">
+<h1 id="spark-for-business-partners">Spark for business partners</h1>
+<div class="pub-note">
+  <b>Published overview.</b> This is the partner-facing subset of the Spark documentation at
+  <a href="https://dong-xiao.github.io/spark-overview/">dong-xiao.github.io/spark-overview</a>.
+  The product spec, contracts and implementation remain private. For the slides, open the
+  <a href="viewer.html">visual viewer</a>.
+</div>
+<div class="toc">
+<ul>
+<li><a href="#spark-for-business-partners"
+id="toc-spark-for-business-partners">Spark for business partners</a>
+<ul>
+<li><a href="#1-the-one-paragraph-version"
+id="toc-1-the-one-paragraph-version">1. The one-paragraph
+version</a></li>
+<li><a href="#2-customers" id="toc-2-customers">2. Customers</a></li>
+<li><a href="#3-stakeholders-and-what-stays-human"
+id="toc-3-stakeholders-and-what-stays-human">3. Stakeholders and what
+stays human</a></li>
+<li><a href="#4-integration-points" id="toc-4-integration-points">4.
+Integration points</a></li>
+<li><a href="#5-what-the-customer-sees"
+id="toc-5-what-the-customer-sees">5. What the customer sees</a></li>
+<li><a href="#6-reading-the-sequence-diagrams"
+id="toc-6-reading-the-sequence-diagrams">6. Reading the sequence
+diagrams</a></li>
+<li><a href="#7-the-pilot-in-six-gates"
+id="toc-7-the-pilot-in-six-gates">7. The pilot in six gates</a></li>
+<li><a href="#8-editing-and-re-rendering"
+id="toc-8-editing-and-re-rendering">8. Editing and re-rendering</a></li>
+</ul></li>
+</ul>
+      </div>
+
+
+<p>Seven one-page visuals explaining what Spark is, how an order flows
+through it, where it plugs into the outside world, what the customer
+actually sees on WhatsApp, and which backend calls sit behind each
+screen.</p>
+<p>These describe the <strong>approved v1 design</strong> (BL-001
+revision 3.2). Implementation is in progress; the visuals are not a
+claim that every component is live. The sequence diagrams are target
+design, not runtime evidence.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Visual</th>
+<th>What it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><img src="out/thumbs/01-ecosystem.jpg" width="420" alt="Spark ecosystem"></td>
+<td>Who the customers and stakeholders are, and what sits around
+Spark</td>
+</tr>
+<tr>
+<td>2</td>
+<td><img src="out/thumbs/02-order-journey.jpg" width="420" alt="Order journey"></td>
+<td>What happens between “hello” on WhatsApp and a delivered, reconciled
+order</td>
+</tr>
+<tr>
+<td>3</td>
+<td><img src="out/thumbs/03-integrations.jpg" width="420" alt="Integrations"></td>
+<td>Which external services Spark depends on, and how failures are
+contained</td>
+</tr>
+<tr>
+<td>4</td>
+<td><img src="out/thumbs/04-whatsapp-screens-a.jpg" width="420" alt="WhatsApp screens 1–4"></td>
+<td>Simulated WhatsApp UI: catalog, product, quote, payment</td>
+</tr>
+<tr>
+<td>5</td>
+<td><img src="out/thumbs/05-whatsapp-screens-b.jpg" width="420" alt="WhatsApp screens 5–8"></td>
+<td>Simulated WhatsApp UI: receipt, shipping, Q&amp;A, human
+handoff</td>
+</tr>
+<tr>
+<td>6</td>
+<td><img src="out/thumbs/06-sequence-a.jpg" width="420" alt="Sequence: catalog to confirmed order"></td>
+<td>How catalog, product, quote and confirmation call backend tools</td>
+</tr>
+<tr>
+<td>7</td>
+<td><img src="out/thumbs/07-sequence-b.jpg" width="420" alt="Sequence: payment to handoff"></td>
+<td>How M-Pesa and courier webhooks close the loop, and when the AI
+stops</td>
+</tr>
+</tbody>
+</table>
+<p>The full deck is <a
+href="out/spark-business-overview.pdf"><code>out/spark-business-overview.pdf</code></a>
+(7 pages).</p>
+<hr />
+<h2 id="1-the-one-paragraph-version">1. The one-paragraph version</h2>
+<p>Spark is the operating brain behind a WhatsApp-first retailer. A
+customer sees a normal WhatsApp conversation; behind it, Spark turns the
+message into a scoped contact, a live quote, a stock reservation, an
+order, a payment request, a delivery task and a reconciled ledger. Staff
+stop being the message bus. They keep the decisions that need a human —
+money exceptions, wholesale terms, complaints, refunds and legal threats
+— with the context already assembled.</p>
+<p>WhatsApp, Instagram and Facebook are <strong>storefronts</strong>,
+not the product. The same product can later serve Messenger, Instagram
+DM, TikTok DM, web or SMS by adding an adapter, not by rebuilding the
+core.</p>
+<hr />
+<h2 id="2-customers">2. Customers</h2>
+<table>
+<thead>
+<tr>
+<th>Customer</th>
+<th>What they want</th>
+<th>How they meet Spark</th>
+<th>What “good” looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Retail shopper</strong></td>
+<td>The right product, a clear price, delivery, a receipt</td>
+<td>WhatsApp, usually arriving from a Facebook/Instagram ad</td>
+<td>Answered in their language, quoted from live stock, paid safely,
+told what happens next</td>
+</tr>
+<tr>
+<td><strong>Wholesale buyer</strong></td>
+<td>MOQ, terms, availability, a repeatable supply relationship</td>
+<td>WhatsApp, then a human</td>
+<td>Fast qualification and quote; every term and credit decision stays
+with sales</td>
+</tr>
+<tr>
+<td><strong>Internal staff</strong> (sales, support, warehouse, finance,
+ops)</td>
+<td>Fewer repetitive messages, a clean queue of real exceptions</td>
+<td>Admin portal and PWA</td>
+<td>They see only work that needs them, with facts, history and a
+proposed next step</td>
+</tr>
+</tbody>
+</table>
+<p>Non-customers are explicit: Spark is not a generic CRM replacement,
+not a marketplace, and not a channel-specific chatbot.</p>
+<hr />
+<h2 id="3-stakeholders-and-what-stays-human">3. Stakeholders and what
+stays human</h2>
+<table>
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th>What Spark gives them</th>
+<th>What remains theirs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Owner / CEO</strong></td>
+<td>Sales, margin, cash, stock, pipeline and agent performance in one
+view</td>
+<td>Pricing strategy, growth bets, final scale decision</td>
+</tr>
+<tr>
+<td><strong>Sales</strong></td>
+<td>Qualified leads, pipeline, wholesale context, prepared quotes</td>
+<td>Wholesale terms, credit, discounts above the cap, relationship</td>
+</tr>
+<tr>
+<td><strong>Support</strong></td>
+<td>Tickets with conversation history, SLA clock and suggested
+resolution</td>
+<td>Complaints, goodwill, anything reputational</td>
+</tr>
+<tr>
+<td><strong>Warehouse</strong></td>
+<td>Accurate stock, reservations, pick/pack/dispatch queue</td>
+<td>Physical counts and corrections, dispatch sign-off</td>
+</tr>
+<tr>
+<td><strong>Finance</strong></td>
+<td>One payment view, matched receipts, exception queue</td>
+<td>Payment exceptions, refunds, credit, reconciliation sign-off</td>
+</tr>
+<tr>
+<td><strong>Ops lead</strong></td>
+<td>Stuck-journey queue, integration health, on-call rota</td>
+<td>Triage, escalation, daily operating rhythm</td>
+</tr>
+<tr>
+<td><strong>Developer / integrator</strong></td>
+<td>Typed ports, contracts, logs, replay and DLQ tools</td>
+<td>Adapter choices, provider onboarding, incident response</td>
+</tr>
+</tbody>
+</table>
+<p>The 80/20 mission is about <strong>digital business steps</strong>,
+not silencing conversations. A staff edit or approval counts as a human
+touch even when no message is sent.</p>
+<p>Mandatory human handoff: refunds, complaints, payment disputes,
+wholesale/credit, legal threats, and any explicit customer request.
+Coverage is 24/7 with a tiered on-call SLA: under 15 minutes between
+08:00 and 18:00 EAT, under 30 minutes otherwise; P1 pages the on-call
+owner.</p>
+<hr />
+<h2 id="4-integration-points">4. Integration points</h2>
+<table>
+<thead>
+<tr>
+<th>Integration</th>
+<th>Why it exists</th>
+<th>If it is unavailable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WhatsApp Cloud API / BSP</strong></td>
+<td>Inbound and outbound messages, templates, media, ad referrals</td>
+<td>Queue inbound events; safe fallback; alert; no invented replies</td>
+</tr>
+<tr>
+<td><strong>LLM gateway (LiteLLM)</strong></td>
+<td>Intent, language, tool planning, summaries — one route to pinned
+models</td>
+<td>Degrade to deterministic flows and human handoff</td>
+</tr>
+<tr>
+<td><strong>M-Pesa Lipa Namba + Paybill</strong></td>
+<td>Payment request, status and verified receipt; both formats built
+from day one</td>
+<td>No order is marked paid; customer is told payment is
+unavailable</td>
+</tr>
+<tr>
+<td><strong>Email</strong></td>
+<td>Order confirmations, invoices, receipts</td>
+<td>Retry, then surface as an exception; WhatsApp remains the primary
+notice</td>
+</tr>
+<tr>
+<td><strong>Courier / shipping</strong></td>
+<td>Delivery quote, dispatch, tracking</td>
+<td>Manual quote/dispatch fallback; zone marked unknown, not
+guessed</td>
+</tr>
+<tr>
+<td><strong>Object storage</strong></td>
+<td>Product images, chat media, exports, backups</td>
+<td>Retry; block media-dependent steps rather than losing the
+artifact</td>
+</tr>
+<tr>
+<td><strong>Meta ads / FB / IG referral</strong></td>
+<td>Campaign attribution</td>
+<td>Journey continues; attribution marked unknown</td>
+</tr>
+<tr>
+<td><strong>Observability</strong></td>
+<td>Errors, traces, metrics, alerts</td>
+<td>Local logs and alerting continue; incident is still visible</td>
+</tr>
+</tbody>
+</table>
+<p>Every external call has a timeout, an idempotency key, bounded retry
+with jitter, a circuit breaker, a dead-letter queue and a per-provider
+health view. No vendor SDK type reaches the domain; swapping a provider
+is an adapter plus configuration.</p>
+<p><strong>Data and money boundaries.</strong> Local Postgres is
+authoritative for catalog, price and stock; Commerce Manager is a
+one-way projection. Production data and backups live in South Africa
+(<code>af-south-1</code>) with a PDPA cross-border assessment recorded.
+A payment is real only when an exact gateway receipt matches amount,
+currency, account and order — never a screenshot or a model claim.</p>
+<hr />
+<h2 id="5-what-the-customer-sees">5. What the customer sees</h2>
+<p>The customer installs nothing and never sees a Spark-branded page.
+The storefront is their own WhatsApp thread; WhatsApp renders native
+product cards, lists, buttons and documents from payloads Spark
+composes. Spark supplies the conversation design, copy and state; it
+cannot draw custom screens inside WhatsApp.</p>
+<p>Screens 4 and 5 simulate one continuous thread with representative
+data. Screens 6 and 7 show the calls behind those screens. <strong>All
+names, phone numbers, references and amounts below are
+fictional.</strong></p>
+<h3 id="simulated-data">Simulated data</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business</td>
+<td>Kariakoo Home &amp; Phone, Dar es Salaam</td>
+</tr>
+<tr>
+<td>Customer</td>
+<td>Neema Joseph, Kariakoo</td>
+</tr>
+<tr>
+<td>Basket</td>
+<td>2 × Sunlight 5L @ TZS 18,500 · 1 × Ariel 1kg @ TZS 6,500 · 1 × Anker
+20W @ TZS 25,000</td>
+</tr>
+<tr>
+<td>Delivery quote</td>
+<td>Kariakoo · TZS 3,000 · tomorrow 10:00–14:00</td>
+</tr>
+<tr>
+<td>Quote</td>
+<td>Q-8821 version 7 · TZS 71,500 · stock held 30 minutes</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>SPK-1042 · <code>pending_payment</code> → <code>paid</code></td>
+</tr>
+<tr>
+<td>Payment</td>
+<td>Lipa Namba <code>5012345</code> or Paybill <code>400200</code> ·
+account <code>SPK-1042</code> · M-Pesa ref <code>QGJ7X2K9LM</code></td>
+</tr>
+<tr>
+<td>Courier</td>
+<td>Piki Dar · <code>TRK-88214</code> · delivered 11:25</td>
+</tr>
+<tr>
+<td>Exception</td>
+<td>Ticket <code>T-4412</code> · Anker charger refund TZS 25,000 · staff
+Asha</td>
+</tr>
+<tr>
+<td>Policy</td>
+<td>Returns policy v3 · 7 days unopened · manufacturer warranty on
+opened items</td>
+</tr>
+<tr>
+<td>CSAT</td>
+<td>Prompted after delivery; no score is claimed in the simulation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="screen--backend-call-mapping">Screen → backend call mapping</h3>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Customer action / inbound event</th>
+<th>Backend calls, in order</th>
+<th>State after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 · Catalog</strong></td>
+<td>Taps “Browse products” (button reply)</td>
+<td>Signed webhook → adapter <code>verify_inbound</code>, dedupe,
+normalize → <code>search_products</code>, <code>get_product</code>,
+<code>check_stock</code>; reply <code>product_list</code> +
+<code>text_fallback</code></td>
+<td>Contact and conversation touched; no business write</td>
+</tr>
+<tr>
+<td><strong>2 · Product &amp; delivery</strong></td>
+<td>“Nahitaji 2 × Sunlight 5L. Delivery to Kariakoo.”</td>
+<td><code>get_product</code> → <code>check_stock</code> →
+<code>get_delivery_quote</code>; reply product card + quick replies</td>
+<td>Quote inputs known; no business write</td>
+</tr>
+<tr>
+<td><strong>3 · Quote &amp; consent</strong></td>
+<td>Adds Ariel and Anker, then taps “Confirm order · v7”</td>
+<td><code>create_order_draft</code> → <code>reserve_stock</code>; reply
+quote v7; on button: verify button ID + quote version →
+<code>confirm_order(quote v7)</code></td>
+<td>Quote Q-8821 v7, 30-minute hold, order SPK-1042
+<code>pending_payment</code></td>
+</tr>
+<tr>
+<td><strong>4 · Payment</strong></td>
+<td>Taps “Check payment status” (repeatable)</td>
+<td><code>create_payment_link</code> → reply Lipa Namba + Paybill; on
+status tap: <code>get_payment_status</code></td>
+<td>Instructions sent; chat never creates a paid state</td>
+</tr>
+<tr>
+<td><strong>5 · Receipt</strong></td>
+<td>Pays in the M-Pesa app or USSD, outside WhatsApp</td>
+<td><code>POST /webhooks/mpesa</code> → verify signature, dedupe,
+persist receipt → <code>match_receipt(receipt_id)</code>† →
+<code>send_receipt</code>†</td>
+<td>Paid only on exact amount/account/order match; stock committed;
+receipt PDF</td>
+</tr>
+<tr>
+<td><strong>6 · Shipping &amp; CSAT</strong></td>
+<td>“Where is my order?”; taps a CSAT button</td>
+<td><code>create_fulfillment_task</code>† →
+<code>POST /webhooks/carrier</code> →
+<code>record_carrier_status</code>† →
+<code>send_tracking_notice</code>†</td>
+<td><code>out_for_delivery</code> → <code>delivered</code>; CSAT
+stored</td>
+</tr>
+<tr>
+<td><strong>7 · Q&amp;A</strong></td>
+<td>“Return policy for a charger?”; “Do you deliver to Mikocheni?”</td>
+<td><code>get_order_status</code> → <code>get_business_policy</code>;
+<code>get_delivery_quote</code></td>
+<td>Read-only; answer cites returns policy v3</td>
+</tr>
+<tr>
+<td><strong>8 · Handoff</strong></td>
+<td>Taps “Talk to a person”; staff replies</td>
+<td><code>handoff</code> → <code>create_ticket</code>; staff action
+recorded in the portal</td>
+<td>AI paused; ticket T-4412; refund recorded by staff</td>
+</tr>
+</tbody>
+</table>
+<p>† System-principal handler call. The model cannot invoke it; the
+integration handler runs it after signature verification and dedupe.
+<code>verify_inbound</code> is an adapter function, not an agent
+tool.</p>
+<p>Two on-demand reads are not drawn as separate sequence steps: screen
+4’s <code>get_payment_status</code> poll and screen 7’s Mikocheni
+<code>get_delivery_quote</code>. They reuse the same scoped-read path as
+the drawn calls.</p>
+<hr />
+<h2 id="6-reading-the-sequence-diagrams">6. Reading the sequence
+diagrams</h2>
+<p>Each sequence slide numbers its own calls. Slide 6 covers catalog,
+quote and consent (steps 1–22); slide 7 covers payment, fulfilment and
+handoff (steps 1–19, plus two amber external-event bands). The call
+order matches the screen mapping above.</p>
+<ul>
+<li><strong>Solid arrow</strong> — a call or an outbound send.</li>
+<li><strong>Dashed arrow</strong> — a return value or read result.</li>
+<li><strong>Amber band</strong> — an external event Spark does not
+control: the customer paying outside WhatsApp, an M-Pesa callback, a
+courier callback.</li>
+<li><strong>Numbered circle</strong> — a step referenced in the mapping
+table.</li>
+</ul>
+<p>Two deliberate compressions:</p>
+<ol type="1">
+<li>Outbound arrows labelled <strong>“via adapter”</strong> stand for
+agent → channel adapter → Cloud API. The adapter owns signature
+verification, idempotency keys, bounded retries and the dead-letter
+queue.</li>
+<li><strong>System-principal</strong> calls (<code>match_receipt</code>,
+<code>send_receipt</code>, <code>record_carrier_status</code>,
+<code>create_fulfillment_task</code>, <code>send_tracking_notice</code>)
+run in handlers, not in the LLM. The AI proposes; the handler and the
+rules dispose.</li>
+</ol>
+<p>Tool names match <code>contracts/agent-tool-registry.v1.json</code>.
+The diagrams do not claim that a BSP, M-Pesa or courier API has been
+verified in production; those remain pilot gates.</p>
+<hr />
+<h2 id="7-the-pilot-in-six-gates">7. The pilot in six gates</h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>What must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spec approval</strong></td>
+<td>Approved 2026-11-15 (revision 3.2)</td>
+</tr>
+<tr>
+<td><strong>Production data</strong></td>
+<td>Data map, retention/export/delete controls, vendor arrangements;
+synthetic data until then</td>
+</tr>
+<tr>
+<td><strong>Non-payment pilot entry</strong></td>
+<td>5-day operational drill including a weekend night and a P1 page;
+staffed rota; rollback; channel proof</td>
+</tr>
+<tr>
+<td><strong>Paid-flow activation</strong></td>
+<td>At least one approved M-Pesa account and a verified live gateway;
+separate evidence from sandbox</td>
+</tr>
+<tr>
+<td><strong>Pilot exit</strong></td>
+<td>≥100 mature eligible journeys, ≥50% containment, zero critical
+errors, 100% mandatory handoff, SLA met, cost reported</td>
+</tr>
+<tr>
+<td><strong>Scale review</strong></td>
+<td>8 weeks of production evidence; decide expand, hold or narrow —
+never an automatic authority increase</td>
+</tr>
+</tbody>
+</table>
+<p>The pilot starts on catalog, conversation, order-draft and
+non-payment journeys. Until a payment account is approved, Spark
+explains that payment is unavailable; no order becomes paid and no stock
+is committed on a promise.</p>
+<hr />
+<h2 id="8-editing-and-re-rendering">8. Editing and re-rendering</h2>
+<p>Sources are plain HTML/CSS/JS in <a href="src"><code>src/</code></a>.
+Each slide is a fixed 1600×1000 canvas, so it prints cleanly to a 16:10
+slide or exports at 2× for chat and decks.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># from this directory</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># render all seven PNGs (macOS Chrome)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> 01-ecosystem 02-order-journey 03-integrations <span class="dt">\</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>         04-whatsapp-screens-a 05-whatsapp-screens-b <span class="dt">\</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>         06-sequence-a 07-sequence-b<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot;</span> <span class="dt">\</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">--headless</span><span class="op">=</span>new <span class="at">--disable-gpu</span> <span class="at">--hide-scrollbars</span> <span class="dt">\</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">--force-device-scale-factor</span><span class="op">=</span>2 <span class="at">--window-size</span><span class="op">=</span>1600,1000 <span class="dt">\</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">--screenshot</span><span class="op">=</span><span class="st">&quot;out/</span><span class="va">$f</span><span class="st">.png&quot;</span> <span class="st">&quot;file://</span><span class="va">$PWD</span><span class="st">/src/</span><span class="va">$f</span><span class="st">.html&quot;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div>
+<p>The sequence slides use <a
+href="src/sequence.js"><code>src/sequence.js</code></a>, a small
+declarative SVG renderer. Edit the actor list and group rows at the
+bottom of the two HTML files; the renderer lays out lanes, bands, badges
+and labels.</p>
+<p>Build the 7-page PDF with Pillow
+(<code>python3 -m pip install pillow</code> if needed):</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PY&#39;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="st">from PIL import Image</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="st">names = [</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;01-ecosystem&quot;, &quot;02-order-journey&quot;, &quot;03-integrations&quot;,</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;04-whatsapp-screens-a&quot;, &quot;05-whatsapp-screens-b&quot;,</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;06-sequence-a&quot;, &quot;07-sequence-b&quot;,</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="st">]</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="st">pages = [Image.open(f&quot;out/{n}.png&quot;).convert(&quot;RGB&quot;) for n in names]</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="st">pages[0].save(</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;out/spark-business-overview.pdf&quot;,</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="st">    save_all=True,</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="st">    append_images=pages[1:],</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="st">    resolution=240,</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="st">)</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
+<p>Content follows the PRD, operating contract and system map. If those
+change, re-render and update the captions here.</p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <b>Spark · business overview</b>
+      <p>Published from a partner-only subset of the Spark documentation. The product spec, contracts and implementation stay private. Names, phone numbers, amounts and references in the simulations are fictional.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Overview</a>
+      <a href="viewer.html">Viewer</a>
+      <a href="out/spark-business-overview.pdf">PDF</a>
+      <a href="https://github.com/dong-xiao/spark-overview">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
