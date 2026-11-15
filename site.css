@@ -687,7 +687,7 @@ button, select { font: inherit; }
 .toc > nav > ul > li > a[href="#spark-for-business-partners"] { display: none; }
 .toc > ul > li > ul, .toc > nav > ul > li > ul { padding-left: 0; }
 .toc li { margin: 3px 0; font-size: 13.5px; line-height: 1.45; }
-.toc a { color: var(--muted); }
+.toc a { color: #334155; font-weight: 600; }
 .toc a:hover { color: var(--green); }
 .toc::before {
   content: "On this page";
