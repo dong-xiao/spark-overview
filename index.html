@@ -31,6 +31,7 @@
     </a>
     <nav class="nav" aria-label="Primary">
       <a class="hide-sm" href="#visuals">Visuals</a>
+      <a href="#providers">Providers</a>
       <a href="readme.html">Brief</a>
       <a href="viewer.html">Viewer</a>
       <a class="btn btn-primary btn-sm" href="out/spark-business-overview.pdf">Deck PDF</a>
@@ -250,6 +251,47 @@
         <article class="boundary violet">
           <h3>Humans keep the exceptions</h3>
           <p>Refunds, complaints, payment disputes, wholesale terms and credit, and legal threats are mandatory handoffs. Coverage is 24/7, with P1 paging and a tiered on-call SLA.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="providers">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Providers Onboarding</p>
+          <h2>Three providers, three onboarding paths.</h2>
+        </div>
+        <p>WhatsApp for the storefront, M-Pesa for the money, Bolt for the courier. Each is a port behind a typed interface — Spark never imports a provider SDK directly, and each one fails closed until its credentials are set.</p>
+      </div>
+
+      <div class="boundaries">
+        <article class="boundary">
+          <h3>WhatsApp Cloud API</h3>
+          <p><b>What it is.</b> The only channel adapter in production. <code>WhatsAppAdapter</code> in <code>backend/spark/channels/whatsapp.py</code>. HMAC signature verification is mandatory on every delivery — no unauthenticated webhook is accepted.</p>
+          <p><b>Env vars.</b> <code>WHATSAPP_APP_SECRET</code>, <code>WHATSAPP_VERIFY_TOKEN</code>, <code>WHATSAPP_ACCESS_TOKEN</code>, <code>WHATSAPP_PHONE_NUMBER_ID</code>, <code>WHATSAPP_CALLBACK_URL</code> (public HTTPS), <code>WHATSAPP_BSP_API_KEY</code> + <code>WHATSAPP_BSP_BASE_URL</code> (only if going through a BSP such as Notify Africa).</p>
+          <p><b>Onboarding.</b> 1) Set <code>WHATSAPP_VERIFY_TOKEN</code> and <code>WHATSAPP_APP_SECRET</code>, then start Spark — <code>compose.py</code> refuses to start if anything is half-set. 2) Point Meta's webhook at <code>{your-public-url}/webhooks/whatsapp</code> with the verify token; Meta GETs it, Spark echoes <code>hub.challenge</code>. 3) Once Meta shows the webhook as verified, send a test message to the registered number — it arrives at <code>POST /webhooks/whatsapp</code>, is HMAC-verified, normalised, and enters the conversation service.</p>
+          <p><b>Gotchas.</b> BSP vs direct Cloud API: the <code>WHATSAPP_BSP_*</code> vars are only needed through a BSP. The callback URL must be public HTTPS — Meta refuses HTTP or non-public URLs. Set <code>WHATSAPP_VERIFY_TOKEN</code> <em>before</em> configuring the webhook in Meta's dashboard, or verification fails and no webhooks are ever delivered.</p>
+        </article>
+
+        <article class="boundary amber">
+          <h3>M-Pesa</h3>
+          <p><b>What it is.</b> <code>OpenApiGateway</code> in <code>backend/spark/integrations/mpesa_openapi.py</code>. Fail-closed by design — <code>UnconfiguredGateway</code> can do nothing until every field is set.</p>
+          <p><b>Env vars.</b> <code>MPESA_ENV</code> (sandbox | production), <code>MPESA_BASE_URL</code>, <code>MPESA_CONSUMER_KEY</code>, <code>MPESA_CONSUMER_SECRET</code>, <code>MPESA_PASSKEY</code>, <code>MPESA_SHORTCODE</code>, <code>MPESA_PAYBILL_NUMBER</code>, <code>MPESA_PAYBILL_ACCOUNT</code>, <code>SPARK_MPESA_API_KEY</code>, <code>SPARK_MPESA_PUBLIC_KEY</code>, <code>SPARK_MPESA_ACCOUNTS</code> (JSON map), <code>SPARK_MPESA_CALLBACK_TOKEN</code>, <code>SPARK_PAYBILL_LIVE</code> (0 | 1), <code>MPESA_INITIATOR_NAME</code>, <code>MPESA_INITIATOR_PASSWORD</code>, <code>MPESA_SECURITY_CREDENTIAL</code>, <code>MPESA_LIPA_NAMBA_CALLBACK_URL</code>, <code>MPESA_PAYBILL_CALLBACK_URL</code>.</p>
+          <p><b>Onboarding.</b> 1) Register at the Safaricom Developer Portal (sandbox first) — create an app, get Consumer Key and Secret. 2) Sandbox: use shortcode <code>174379</code> with the published sandbox passkey and test MSISDN <code>254708374149</code>. 3) Production: apply for a Paybill or Till number; Safaricom issues live keys, passkey, and a security credential. Set <code>MPESA_ENV=production</code> and <code>MPESA_BASE_URL=https://api.safaricom.co.ke</code>. 4) Callbacks: Safaricom POSTs to your callback URLs — must be public HTTPS.</p>
+          <p><b>Safety gates.</b> <code>MPESA_BASE_URL</code> is validated by regex — no user info, query, fragment, or percent-escape; <code>sandbox</code> in the host must match <code>MPESA_ENV</code>. <code>SPARK_PAYBILL_LIVE=1</code> requires an approved <code>paybill_account</code> in the database. Without the full set, <code>mpesa_rail()</code> returns <code>None</code> and commerce runs with no gateway — payments fail closed.</p>
+        </article>
+
+        <article class="boundary violet">
+          <h3>Bolt shipping (in-city small items)</h3>
+          <p><b>What it is.</b> Bolt is Spark's in-city small-item courier, selected by the <code>carrier_routing</code> business rule. The shipping agent chooses Bolt for small items in-city and the large-item carrier for bulky or upcountry freight. The routing table decides, not the agent's judgement.</p>
+          <p><b>Env vars.</b> <code>SHIPPING_PROVIDER=bolt</code>, <code>SHIPPING_BASE_URL</code>, <code>SHIPPING_API_KEY</code>, <code>SHIPPING_CALLBACK_URL</code>.</p>
+          <p><b>Onboarding.</b> 1) Register as a Bolt Business partner and request API access for delivery scheduling. 2) Bolt issues an API key and a base URL for the Delivery API. 3) Set <code>SHIPPING_PROVIDER=bolt</code>, <code>SHIPPING_BASE_URL</code> to the Bolt Delivery API endpoint, and <code>SHIPPING_API_KEY</code> to the issued key. 4) Callbacks: Bolt POSTs delivery status updates to <code>SHIPPING_CALLBACK_URL</code> — must be public HTTPS.</p>
+          <p><b>What Bolt handles.</b> In-city small-item delivery, tracking number issuance, delivery status callbacks. The shipping agent publishes tracking via <code>send_tracking_notice</code> after Bolt confirms pickup.</p>
+          <p><b>What Bolt does not handle.</b> Bulky or upcountry freight (routed to the large-item Tanzanian carrier), international shipping, real-time driver tracking.</p>
+          <p><b>Safety.</b> <code>SHIPPING_PROVIDER=replace-me</code> keeps shipping off — the fulfillment service reports unavailable rather than failing to start. Delivery status comes from the carrier, never from a customer claim or a screenshot.</p>
         </article>
       </div>
     </div>

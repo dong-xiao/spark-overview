@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spark · 服务商接入</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 48px 0; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { font-size: 28px; margin: 6px 0 10px; }
+    .eyebrow { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--green); font-weight: 700; }
+    .boundaries { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+    .boundary { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--green); border-radius: 14px; padding: 22px 22px 20px; box-shadow: var(--shadow); }
+    .boundary.amber { border-top-color: var(--amber); }
+    .boundary.violet { border-top-color: var(--violet); }
+    .boundary h3 { margin: 0 0 10px; font-size: 16.5px; }
+    .boundary p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+    .boundary p:last-child { margin-bottom: 0; }
+    .boundary code { font-family: ui-monospace, monospace; font-size: 12px; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+    @media (max-width: 900px) { .boundaries { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="section" id="providers">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Providers Onboarding · 服务商接入</p>
+          <h2>三个服务商，三条接入路径。</h2>
+          <p>WhatsApp 作店铺，M-Pesa 作收钱，Bolt 作配送。每个都是 typed port 背后的适配器——Spark 不直接 import 服务商 SDK，环境变量没配齐就 fail-closed，绝不会半开半关。</p>
+        </div>
+
+        <div class="boundaries">
+          <article class="boundary">
+            <h3>WhatsApp Cloud API（主渠道）</h3>
+            <p><b>是什么。</b> 生产环境唯一渠道适配器：<code>WhatsAppAdapter</code>（<code>backend/spark/channels/whatsapp.py</code>）。每条 webhook 都必须 HMAC 签名验证，没有未鉴权的 webhook。</p>
+            <p><b>环境变量。</b> <code>WHATSAPP_APP_SECRET</code>（Meta 签名 HMAC key）、<code>WHATSAPP_VERIFY_TOKEN</code>（你选的 token，Meta 握手时回显）、<code>WHATSAPP_ACCESS_TOKEN</code>（永久 system user token）、<code>WHATSAPP_PHONE_NUMBER_ID</code>（Business Manager 里取）、<code>WHATSAPP_CALLBACK_URL</code>（公网 HTTPS）、<code>WHATSAPP_BSP_API_KEY</code> + <code>WHATSAPP_BSP_BASE_URL</code>（走 Notify Africa / Beem 等 BSP 时才需要）。</p>
+            <p><b>接入步骤。</b> 1) 先设 <code>WHATSAPP_VERIFY_TOKEN</code> 和 <code>WHATSAPP_APP_SECRET</code>，再启动 Spark——<code>compose.py</code> 会校验，缺字段直接拒绝启动。 2) 在 Meta 后台把 webhook 指向 <code>{你的公网 URL}/webhooks/whatsapp</code>，带上 verify token；Meta 会 GET 一次握手，Spark 回显 <code>hub.challenge</code>。 3) Meta 显示 webhook 已验证后，给注册号码发一条测试消息——它会到 <code>POST /webhooks/whatsapp</code>，HMAC 验证、规范化、进入对话服务。</p>
+            <p><b>踩坑。</b> BSP vs 直连 Cloud API：BSP 才需要 <code>WHATSAPP_BSP_*</code>。回调 URL 必须是公网 HTTPS——Meta 拒绝 HTTP 或非公网地址。先设 <code>WHATSAPP_VERIFY_TOKEN</code> 再去 Meta 配置 webhook，否则验证失败，永远收不到消息。</p>
+          </article>
+
+          <article class="boundary amber">
+            <h3>M-Pesa（支付轨道）</h3>
+            <p><b>是什么。</b> <code>OpenApiGateway</code>（<code>backend/spark/integrations/mpesa_openapi.py</code>）。Fail-closed 设计——<code>UnconfiguredGateway</code> 在所有字段齐备前什么都做不了。</p>
+            <p><b>环境变量。</b> <code>MPESA_ENV</code>（sandbox | production）、<code>MPESA_BASE_URL</code>、<code>MPESA_CONSUMER_KEY</code>、<code>MPESA_CONSUMER_SECRET</code>、<code>MPESA_PASSKEY</code>、<code>MPESA_SHORTCODE</code>、<code>MPESA_PAYBILL_NUMBER</code>、<code>MPESA_PAYBILL_ACCOUNT</code>、<code>SPARK_MPESA_API_KEY</code>、<code>SPARK_MPESA_PUBLIC_KEY</code>、<code>SPARK_MPESA_ACCOUNTS</code>（JSON map）、<code>SPARK_MPESA_CALLBACK_TOKEN</code>、<code>SPARK_PAYBILL_LIVE</code>（0 | 1）、<code>MPESA_INITIATOR_NAME</code>、<code>MPESA_INITIATOR_PASSWORD</code>、<code>MPESA_SECURITY_CREDENTIAL</code>、<code>MPESA_LIPA_NAMBA_CALLBACK_URL</code>、<code>MPESA_PAYBILL_CALLBACK_URL</code>。</p>
+            <p><b>接入步骤。</b> 1) 在 Safaricom 开发者门户注册（先 sandbox），创建 app → 拿 Consumer Key/Secret。 2) Sandbox：用测试 shortcode <code>174379</code>、已发布的 sandbox passkey、测试号码 <code>254708374149</code>。 3) 生产：申请 Paybill/Till number，Safaricom 发 live key/passkey/security credential。设 <code>MPESA_ENV=production</code> 和 <code>MPESA_BASE_URL=https://api.safaricom.co.ke</code>。 4) 回调：Safaricom POST 到你的回调 URL，必须是公网 HTTPS。</p>
+            <p><b>安全闸。</b> <code>MPESA_BASE_URL</code> 有 regex 校验——不允许 userinfo/query/fragment/percent-escape；host 里的 <code>sandbox</code> 必须和 <code>MPESA_ENV</code> 一致。<code>SPARK_PAYBILL_LIVE=1</code> 要求数据库里有已批准的 <code>paybill_account</code>。字段不齐，<code>mpesa_rail()</code> 返回 <code>None</code>，commerce 没有 gateway——支付 fail-closed。</p>
+          </article>
+
+          <article class="boundary violet">
+            <h3>Bolt 配送（城内小件）</h3>
+            <p><b>是什么。</b> Bolt 是 Spark 的城内小件快递，由 <code>carrier_routing</code> 业务规则选中。shipping agent 为城内小件选 Bolt，大件或偏远选大件承运商。路由表决定，不是 agent 的判断。</p>
+            <p><b>环境变量。</b> <code>SHIPPING_PROVIDER=bolt</code>、<code>SHIPPING_BASE_URL</code>、<code>SHIPPING_API_KEY</code>、<code>SHIPPING_CALLBACK_URL</code>。</p>
+            <p><b>接入步骤。</b> 1) 在 business.bolt.eu 注册为 Bolt Business 合作伙伴，申请配送 API 访问。 2) Bolt 发 API key 和 Delivery API base URL。 3) 设 <code>SHIPPING_PROVIDER=bolt</code>、<code>SHIPPING_BASE_URL</code> 指向 Bolt Delivery API、<code>SHIPPING_API_KEY</code> 填入 key。 4) 回调：Bolt POST 配送状态到 <code>SHIPPING_CALLBACK_URL</code>，必须是公网 HTTPS。</p>
+            <p><b>Bolt 负责。</b> 城内小件配送、运单号签发、配送状态回调。Bolt 确认揽收后，shipping agent 通过 <code>send_tracking_notice</code> 推送轨迹。</p>
+            <p><b>Bolt 不负责。</b> 大件或偏远货运（路由给大件承运商）、国际运输、实时司机定位。</p>
+            <p><b>安全。</b> <code>SHIPPING_PROVIDER=replace-me</code> 时配送关闭——fulfillment 服务报 unavailable，不崩。配送状态来自承运商，从不来自客户描述或截图。</p>
+          </article>
+        </div>
+
+        <p style="margin-top: 24px; font-size: 13px; color: var(--muted);">
+          完整英文版：<a href="index.html#providers">Providers Onboarding</a> ·
+          完整接入文档：<a href="https://github.com/dong-xiao/spark/blob/main/docs/providers.md">docs/providers.md</a>
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
