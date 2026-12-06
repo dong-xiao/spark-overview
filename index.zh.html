@@ -3,69 +3,155 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spark · 服务商接入</title>
+  <title>Spark · 服务开通指引（WhatsApp 店铺与 M-Pesa 收款）</title>
   <link rel="stylesheet" href="site.css">
-  <style>
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-    .section { padding: 48px 0; }
-    .section-head { margin-bottom: 28px; }
-    .section-head h2 { font-size: 28px; margin: 6px 0 10px; }
-    .eyebrow { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--green); font-weight: 700; }
-    .boundaries { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
-    .boundary { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--green); border-radius: 14px; padding: 22px 22px 20px; box-shadow: var(--shadow); }
-    .boundary.amber { border-top-color: var(--amber); }
-    .boundary.violet { border-top-color: var(--violet); }
-    .boundary h3 { margin: 0 0 10px; font-size: 16.5px; }
-    .boundary p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
-    .boundary p:last-child { margin-bottom: 0; }
-    .boundary code { font-family: ui-monospace, monospace; font-size: 12px; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
-    @media (max-width: 900px) { .boundaries { grid-template-columns: 1fr; } }
-  </style>
 </head>
 <body>
-  <main>
-    <section class="section" id="providers">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Providers Onboarding · 服务商接入</p>
-          <h2>三个服务商，三条接入路径。</h2>
-          <p>WhatsApp 作店铺，M-Pesa 作收钱，Bolt 作配送。每个都是 typed port 背后的适配器——Spark 不直接 import 服务商 SDK，环境变量没配齐就 fail-closed，绝不会半开半关。</p>
+
+<main>
+  <section class="section" id="providers">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Providers Onboarding · 服务开通</p>
+          <h2>开通我们的 WhatsApp 店铺和 M-Pesa 收款账号。</h2>
         </div>
-
-        <div class="boundaries">
-          <article class="boundary">
-            <h3>WhatsApp Cloud API（主渠道）</h3>
-            <p><b>是什么。</b> 生产环境唯一渠道适配器：<code>WhatsAppAdapter</code>（<code>backend/spark/channels/whatsapp.py</code>）。每条 webhook 都必须 HMAC 签名验证，没有未鉴权的 webhook。</p>
-            <p><b>环境变量。</b> <code>WHATSAPP_APP_SECRET</code>（Meta 签名 HMAC key）、<code>WHATSAPP_VERIFY_TOKEN</code>（你选的 token，Meta 握手时回显）、<code>WHATSAPP_ACCESS_TOKEN</code>（永久 system user token）、<code>WHATSAPP_PHONE_NUMBER_ID</code>（Business Manager 里取）、<code>WHATSAPP_CALLBACK_URL</code>（公网 HTTPS）、<code>WHATSAPP_BSP_API_KEY</code> + <code>WHATSAPP_BSP_BASE_URL</code>（走 Notify Africa / Beem 等 BSP 时才需要）。</p>
-            <p><b>接入步骤。</b> 1) 先设 <code>WHATSAPP_VERIFY_TOKEN</code> 和 <code>WHATSAPP_APP_SECRET</code>，再启动 Spark——<code>compose.py</code> 会校验，缺字段直接拒绝启动。 2) 在 Meta 后台把 webhook 指向 <code>{你的公网 URL}/webhooks/whatsapp</code>，带上 verify token；Meta 会 GET 一次握手，Spark 回显 <code>hub.challenge</code>。 3) Meta 显示 webhook 已验证后，给注册号码发一条测试消息——它会到 <code>POST /webhooks/whatsapp</code>，HMAC 验证、规范化、进入对话服务。</p>
-            <p><b>踩坑。</b> BSP vs 直连 Cloud API：BSP 才需要 <code>WHATSAPP_BSP_*</code>。回调 URL 必须是公网 HTTPS——Meta 拒绝 HTTP 或非公网地址。先设 <code>WHATSAPP_VERIFY_TOKEN</code> 再去 Meta 配置 webhook，否则验证失败，永远收不到消息。</p>
-          </article>
-
-          <article class="boundary amber">
-            <h3>M-Pesa（支付轨道）</h3>
-            <p><b>是什么。</b> <code>OpenApiGateway</code>（<code>backend/spark/integrations/mpesa_openapi.py</code>）。Fail-closed 设计——<code>UnconfiguredGateway</code> 在所有字段齐备前什么都做不了。</p>
-            <p><b>环境变量。</b> <code>MPESA_ENV</code>（sandbox | production）、<code>MPESA_BASE_URL</code>、<code>MPESA_CONSUMER_KEY</code>、<code>MPESA_CONSUMER_SECRET</code>、<code>MPESA_PASSKEY</code>、<code>MPESA_SHORTCODE</code>、<code>MPESA_PAYBILL_NUMBER</code>、<code>MPESA_PAYBILL_ACCOUNT</code>、<code>SPARK_MPESA_API_KEY</code>、<code>SPARK_MPESA_PUBLIC_KEY</code>、<code>SPARK_MPESA_ACCOUNTS</code>（JSON map）、<code>SPARK_MPESA_CALLBACK_TOKEN</code>、<code>SPARK_PAYBILL_LIVE</code>（0 | 1）、<code>MPESA_INITIATOR_NAME</code>、<code>MPESA_INITIATOR_PASSWORD</code>、<code>MPESA_SECURITY_CREDENTIAL</code>、<code>MPESA_LIPA_NAMBA_CALLBACK_URL</code>、<code>MPESA_PAYBILL_CALLBACK_URL</code>。</p>
-            <p><b>接入步骤。</b> 1) 在 Safaricom 开发者门户注册（先 sandbox），创建 app → 拿 Consumer Key/Secret。 2) Sandbox：用测试 shortcode <code>174379</code>、已发布的 sandbox passkey、测试号码 <code>254708374149</code>。 3) 生产：申请 Paybill/Till number，Safaricom 发 live key/passkey/security credential。设 <code>MPESA_ENV=production</code> 和 <code>MPESA_BASE_URL=https://api.safaricom.co.ke</code>。 4) 回调：Safaricom POST 到你的回调 URL，必须是公网 HTTPS。</p>
-            <p><b>安全闸。</b> <code>MPESA_BASE_URL</code> 有 regex 校验——不允许 userinfo/query/fragment/percent-escape；host 里的 <code>sandbox</code> 必须和 <code>MPESA_ENV</code> 一致。<code>SPARK_PAYBILL_LIVE=1</code> 要求数据库里有已批准的 <code>paybill_account</code>。字段不齐，<code>mpesa_rail()</code> 返回 <code>None</code>，commerce 没有 gateway——支付 fail-closed。</p>
-          </article>
-
-          <article class="boundary violet">
-            <h3>Bolt 配送（城内小件）</h3>
-            <p><b>是什么。</b> Bolt 是 Spark 的城内小件快递，由 <code>carrier_routing</code> 业务规则选中。shipping agent 为城内小件选 Bolt，大件或偏远选大件承运商。路由表决定，不是 agent 的判断。</p>
-            <p><b>环境变量。</b> <code>SHIPPING_PROVIDER=bolt</code>、<code>SHIPPING_BASE_URL</code>、<code>SHIPPING_API_KEY</code>、<code>SHIPPING_CALLBACK_URL</code>。</p>
-            <p><b>接入步骤。</b> 1) 在 business.bolt.eu 注册为 Bolt Business 合作伙伴，申请配送 API 访问。 2) Bolt 发 API key 和 Delivery API base URL。 3) 设 <code>SHIPPING_PROVIDER=bolt</code>、<code>SHIPPING_BASE_URL</code> 指向 Bolt Delivery API、<code>SHIPPING_API_KEY</code> 填入 key。 4) 回调：Bolt POST 配送状态到 <code>SHIPPING_CALLBACK_URL</code>，必须是公网 HTTPS。</p>
-            <p><b>Bolt 负责。</b> 城内小件配送、运单号签发、配送状态回调。Bolt 确认揽收后，shipping agent 通过 <code>send_tracking_notice</code> 推送轨迹。</p>
-            <p><b>Bolt 不负责。</b> 大件或偏远货运（路由给大件承运商）、国际运输、实时司机定位。</p>
-            <p><b>安全。</b> <code>SHIPPING_PROVIDER=replace-me</code> 时配送关闭——fulfillment 服务报 unavailable，不崩。配送状态来自承运商，从不来自客户描述或截图。</p>
-          </article>
-        </div>
-
-        <p style="margin-top: 24px; font-size: 13px; color: var(--muted);">
-          <a href="index.html">English</a> · 完整英文版：<a href="index.html#providers">Providers Onboarding</a> ·
-          完整接入文档：<a href="https://github.com/dong-xiao/spark/blob/main/docs/providers.md">docs/providers.md</a>
-        </p>
+        <p>本页给业务团队使用。需要开通两个账号、准备两套材料。这一步不涉及任何技术操作——两个账号全部批准之后，把资料交给技术团队，剩下的由他们完成。</p>
       </div>
-    </section>
-  </main>
+
+      <div class="onboard-block">
+        <h3>1. WhatsApp 商业账号（WABA）</h3>
+        <p class="onboard-lead">这个账号让客户可以直接在 WhatsApp 里和我们对话、浏览商品目录、接收订单通知——不需要下载任何 App。由 Meta（Facebook 母公司）审核批准。</p>
+
+        <h4>需要准备的材料</h4>
+        <table class="onboard-table">
+          <thead>
+            <tr><th>材料</th><th>证明什么</th><th>去哪里办</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>公司注册证书</td><td>公司合法存在</td><td>商业注册与许可局（BRELA）——公司注册证书或商号注册证明</td></tr>
+            <tr><td>TIN 纳税人识别号证书</td><td>税务登记有效</td><td>坦桑尼亚税务局（TRA）</td></tr>
+            <tr><td>近 3 个月银行流水</td><td>公司有对公账户</td><td>我们的开户银行——必须显示公司名称和账号</td></tr>
+            <tr><td>近 3 个月水电费账单</td><td>公司有实际经营地址</td><td>TANESCO / DAWASCO / 网络运营商，抬头为公司名称</td></tr>
+            <tr><td>营业执照</td><td>我们获准经营</td><td>市政厅颁发的营业执照</td></tr>
+          </tbody>
+        </table>
+        <p class="onboard-note">Meta 至少要求两份。坦桑尼亚最稳妥的组合是：TIN 证书 + 营业执照 + 最近一期银行流水。</p>
+
+        <h4>操作步骤</h4>
+        <ol class="onboard-steps">
+          <li><b>注册 Meta 商务管理平台账号。</b> 打开 business.facebook.com，用公司邮箱注册，不要用个人邮箱。 <span class="onboard-meta">第 0 周</span></li>
+          <li><b>提交材料。</b> 在商务管理平台里进入「设置 → 商家信息 → 验证商家」，上传上面表格中至少两份材料。 <span class="onboard-meta">第 0 周</span></li>
+          <li><b>等待审核。</b> Meta 在 1–5 个工作日内审核并邮件通知结果。如果某份材料被退回，Meta 会说明是哪一份，替换后重新提交即可。 <span class="onboard-meta">1–5 天</span></li>
+          <li><b>添加公司电话号。</b> 在 WhatsApp 管理平台 → 电话号码 → 添加电话号码。该号码不能已经绑在个人 WhatsApp 上。输入 Meta 通过短信或语音电话发来的一次性验证码。 <span class="onboard-meta">第 1 周</span></li>
+          <li><b>设置显示名称。</b> 这是客户在聊天窗口里看到的名字，必须和公司注册名称一致。Meta 审核需 1–2 天。 <span class="onboard-meta">1–2 天</span></li>
+          <li><b>收集下面交接表里的 5 项资料</b>，交给技术团队。 <span class="onboard-meta">第 1 周</span></li>
+          <li><b>协助技术团队接通。</b> 技术团队负责配置回调地址；我们在 Meta 后台确认，然后用个人手机发一条真实消息做测试。 <span class="onboard-meta">第 2 周</span></li>
+        </ol>
+
+        <h4>批准后要交给技术团队的资料</h4>
+        <table class="onboard-table">
+          <thead>
+            <tr><th>#</th><th>资料</th><th>在哪里找</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>访问令牌（Access Token）</td><td>设置 → 系统用户 → 新建系统用户并授予 WhatsApp 消息权限 → 生成令牌 → 选择「永不过期」</td></tr>
+            <tr><td>2</td><td>应用密钥（App Secret）</td><td>应用后台 → 设置 → 基本 → 应用密钥</td></tr>
+            <tr><td>3</td><td>电话号码 ID</td><td>WhatsApp 管理平台 → 电话号码 → 点击我们的号码 → 复制 ID</td></tr>
+            <tr><td>4</td><td>WABA ID</td><td>WhatsApp 管理平台 → 账号工具 → WhatsApp 商业账号 → 复制 ID</td></tr>
+            <tr><td>5</td><td>验证令牌（Verify Token）</td><td>由我们自己设定——任意短语即可，例如 <code>spark-verify-2026</code>。写下来保存好。</td></tr>
+          </tbody>
+        </table>
+        <p class="onboard-note">如果通过服务商（Notify Africa、Beem、MalipoPay）开通，他们会替我们开好 WhatsApp 账号，只交回一个接入密钥。这种情况下第 1–6 步由他们完成——我们只需确认他们允许我们接入自己的系统。</p>
+
+        <h4>可选项：商品目录</h4>
+        <p class="onboard-lead" style="margin-bottom:0;">如果希望在聊天里显示商品卡片而不只是纯文字，需要在 Meta 商务管理平台的 Commerce Manager 建立目录，录入商品（英文和斯瓦希里文名称、坦桑先令价格、图片），然后把目录 ID 交给技术团队。这一项可以后补，不影响先上线。</p>
+      </div>
+
+      <div class="onboard-block">
+        <h3>2. M-Pesa 企业收款账号（Paybill 或 Till）</h3>
+        <p class="onboard-lead">这个账号让客户可以直接用手机付款。Safaricom 审核批准后，每笔付款都会向我们发送确认，订单自动标记为已付款，不需要人工对账。</p>
+
+        <h4>需要准备的材料</h4>
+        <table class="onboard-table">
+          <thead>
+            <tr><th>材料</th><th>证明什么</th><th>去哪里办</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>公司注册证书或商号注册证明</td><td>公司合法存在</td><td>BRELA</td></tr>
+            <tr><td>TIN 纳税人识别号证书</td><td>税务登记有效</td><td>坦桑尼亚税务局（TRA）</td></tr>
+            <tr><td>近 3 个月银行流水</td><td>收款结算账户</td><td>我们的开户银行——必须为公司名称</td></tr>
+            <tr><td>营业执照</td><td>我们获准经营</td><td>市政厅颁发的营业执照</td></tr>
+            <tr><td>法定代表人身份证或护照</td><td>授权签字人身份</td><td>法定代表人本人的证件</td></tr>
+            <tr><td>M-Pesa 申请表</td><td>正式申请 Paybill 或 Till 号</td><td>Safaricom 提供表格，我们填写并提交</td></tr>
+          </tbody>
+        </table>
+
+        <h4>操作步骤</h4>
+        <ol class="onboard-steps">
+          <li><b>先决定：Paybill 还是 Till。</b> Paybill 收进企业账户，可以要求客户填写备注（适合网上下单）。Till 在柜台收款更快（适合实体门店）。我们的线上订单需要 Paybill。 <span class="onboard-meta">第 0 周</span></li>
+          <li><b>先开通 Safaricom 沙盒测试。</b> 在 developer.safaricom.co.ke 注册并创建应用。这一步不需要任何材料，可以让技术团队在正式开户前先验证对接是否通畅。 <span class="onboard-meta">第 1 周</span></li>
+          <li><b>申请正式收款号。</b> 通过 Safaricom 的客户经理提交申请表和上面表格里的全部材料。 <span class="onboard-meta">第 1 周</span></li>
+          <li><b>等待审批。</b> Safaricom 在 5–15 个工作日内审核，并发放下面列出的正式凭证。 <span class="onboard-meta">5–15 天</span></li>
+          <li><b>收集交接表里的资料</b>，交给技术团队。 <span class="onboard-meta">第 3 周</span></li>
+          <li><b>做一笔真实测试。</b> 技术团队开通正式通道后，我们用自己的手机付一笔小额（例如 1,000 坦桑先令），确认订单在 30 秒左右显示为已付款。 <span class="onboard-meta">第 3 周</span></li>
+        </ol>
+
+        <h4>批准后要交给技术团队的资料</h4>
+        <table class="onboard-table">
+          <thead>
+            <tr><th>#</th><th>资料</th><th>在哪里找</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>消费者密钥（Consumer Key）</td><td>Safaricom 开发者后台 → 我们的应用 → Consumer Key</td></tr>
+            <tr><td>2</td><td>消费者密钥密码（Consumer Secret）</td><td>Safaricom 开发者后台 → 我们的应用 → Consumer Secret</td></tr>
+            <tr><td>3</td><td>通行密钥（Passkey）</td><td>Safaricom 后台 → Lipa na M-Pesa Online → Passkey</td></tr>
+            <tr><td>4</td><td>短代码（Shortcode）</td><td>我们的 Paybill 或 Till 号</td></tr>
+            <tr><td>5</td><td>Paybill 号与收款账户</td><td>Safaricom 下发的号码，以及客户填写的备注账号</td></tr>
+            <tr><td>6</td><td>发起人名称（Initiator name）</td><td>Safaricom 为出款创建的账号名</td></tr>
+            <tr><td>7</td><td>安全凭证（Security credential）</td><td>Safaricom 后台会将我们的发起人密码用他们的公钥加密，并返回结果。密码一旦变更必须重新生成。</td></tr>
+          </tbody>
+        </table>
+        <p class="onboard-note">这些资料请存放在公司密码管理器中，不要放在邮件或 WhatsApp 聊天里。它们能直接动用资金。</p>
+      </div>
+
+      <div class="onboard-block">
+        <h3>3. 时间表与分工</h3>
+        <table class="onboard-table">
+          <thead>
+            <tr><th>事项</th><th>负责方</th><th>耗时</th><th>是否卡进度</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>准备两个账号所需的材料</td><td>业务团队</td><td>2–3 天</td><td>是——没有材料什么都开不了</td></tr>
+            <tr><td>Meta 商家验证</td><td>Meta</td><td>1–5 个工作日</td><td>是——卡住 WhatsApp 号码开通</td></tr>
+            <tr><td>WhatsApp 显示名称审核</td><td>Meta</td><td>1–2 个工作日</td><td>是</td></tr>
+            <tr><td>Safaricom 沙盒应用</td><td>业务团队</td><td>当天完成</td><td>否——可并行进行</td></tr>
+            <tr><td>Safaricom 正式审批</td><td>Safaricom</td><td>5–15 个工作日</td><td>是——卡住真实收款</td></tr>
+            <tr><td>接入 Spark 并测试</td><td>技术团队</td><td>拿到凭证后 1–2 天</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p class="onboard-note">现实预期：如果 Meta 验证和 Safaricom 沙盒在同一天启动，全流程约 3–4 周。两条线互不依赖，可以同时推进。</p>
+      </div>
+
+      <div class="onboard-block">
+        <h3>4. 技术团队需要我们从这里交什么——一张清单</h3>
+        <ol class="onboard-steps">
+          <li>一个对外的网站地址（由技术团队提供，我们不需要购买任何东西）。</li>
+          <li>WhatsApp 的 5 项资料：访问令牌、应用密钥、电话号码 ID、WABA ID、验证令牌。</li>
+          <li>M-Pesa 的 7 项资料：消费者密钥、消费者密钥密码、通行密钥、短代码、Paybill 号与账户、发起人名称、安全凭证。</li>
+          <li>明确谁是有权签字的负责人，以防任一方平台来电核实。</li>
+          <li>我们的商品清单，至少覆盖畅销品，含英文与斯瓦希里文名称及坦桑先令价格。</li>
+        </ol>
+        <p class="onboard-note">这五项交齐之后，剩下的都是技术团队的工作。业务团队在真实测试之前没有其他任务。</p>
+      </div>
+
+      <p style="margin-top:26px;font-size:13px;color:var(--muted);">
+        <a href="index.html">English</a> · <a href="index.html#providers">Read this in English</a> ·
+        返回 <a href="index.html">概览首页</a>
+      </p>
+    </div>
+  </section>
+</main>
+
 </body>
 </html>

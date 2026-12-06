@@ -904,3 +904,79 @@ button, select { font: inherit; }
   .viewer-link { padding: 7px 6px; font-size: 11px; }
   .stage-wrap { padding: 10px; }
 }
+
+/* ---- Providers onboarding (business-facing) ---- */
+.onboard-block {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 26px 24px;
+  margin-top: 22px;
+  box-shadow: var(--shadow);
+}
+.onboard-block h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  letter-spacing: -.015em;
+}
+.onboard-lead {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 70ch;
+}
+.onboard-block h4 {
+  margin: 22px 0 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.onboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin: 0 0 8px;
+}
+.onboard-table th,
+.onboard-table td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+}
+.onboard-table th {
+  background: #f1f5f9;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.onboard-table tr:nth-child(even) td { background: #fbfcfe; }
+.onboard-note {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--green-soft);
+  border-left: 3px solid var(--green-line);
+  padding: 9px 12px;
+  border-radius: 0 8px 8px 0;
+}
+.onboard-steps {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.onboard-steps li { margin-bottom: 6px; }
+.onboard-steps li b { color: var(--ink); }
+.onboard-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .onboard-block { padding: 20px 16px; }
+  .onboard-table { display: block; overflow-x: auto; }
+}
