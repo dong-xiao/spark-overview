@@ -317,8 +317,8 @@
       </div>
 
       <div class="onboard-block">
-        <h3>2. M-Pesa business account (Paybill or Till)</h3>
-        <p class="onboard-lead">This is the account that lets customers pay us from their phone. Safaricom approves it and sends us a confirmation for every payment, so orders are marked paid automatically and nobody reconciles by hand.</p>
+        <h3>2. M-Pesa business account — Vodacom Tanzania</h3>
+        <p class="onboard-lead">This is the account that lets customers pay us from their phone. In Tanzania M-Pesa is run by <b>Vodacom Tanzania</b> — not Safaricom, which runs M-Pesa in Kenya. A Kenyan account cannot be connected to a Tanzanian business, so the application must go to Vodacom. They send us a confirmation for every payment, so orders are marked paid automatically.</p>
 
         <h4>Documents to prepare</h4>
         <table class="onboard-table">
@@ -331,18 +331,17 @@
             <tr><td>Bank statement, last 3 months</td><td>The settlement account for our takings</td><td>Our bank &mdash; in the company name</td></tr>
             <tr><td>Business licence</td><td>We are permitted to trade</td><td>Municipal council business licence</td></tr>
             <tr><td>Director&rsquo;s national ID or passport</td><td>Identity of the authorised signatory</td><td>The director&rsquo;s own document</td></tr>
-            <tr><td>M-Pesa application form</td><td>Our formal request for a Paybill or Till number</td><td>Safaricom provides the form; we complete and submit it</td></tr>
+            <tr><td>M-Pesa merchant application</td><td>Our formal request for a Lipa Namba number</td><td>Vodacom provides the form; we complete and submit it</td></tr>
           </tbody>
         </table>
 
         <h4>Steps</h4>
         <ol class="onboard-steps">
-          <li><b>Decide: Paybill or Till.</b> A Paybill collects payments into a business account and lets each customer enter a reference (best for orders). A Till is faster at a counter (best for physical shop sales). We need a Paybill for online orders. <span class="onboard-meta">Week 0</span></li>
-          <li><b>Start in the Safaricom sandbox.</b> Register at developer.safaricom.co.ke and create an app. No documents are needed for this, and it lets engineering prove the wiring works before we commit to a live account. <span class="onboard-meta">Week 1</span></li>
-          <li><b>Apply for the live number.</b> Submit the application form with all documents from the table above, through our Safaricom business account manager. <span class="onboard-meta">Week 1</span></li>
-          <li><b>Wait for approval.</b> Safaricom reviews in 5&ndash;15 business days and issues the live credentials listed below. <span class="onboard-meta">5&ndash;15 days</span></li>
-          <li><b>Collect the details</b> listed in the handover table and give them to engineering. <span class="onboard-meta">Week 3</span></li>
-          <li><b>Do a live test.</b> Engineering switches the account on; we pay ourselves a small amount (e.g. 1,000 TZS) from a personal phone and confirm the order shows as paid within about 30 seconds. <span class="onboard-meta">Week 3</span></li>
+          <li><b>Apply to Vodacom Tanzania</b> for an M-Pesa merchant account (Lipa Namba), through our Vodacom business contact. Ask explicitly for <b>API access</b>, not just a merchant number &mdash; a number alone cannot be automated. <span class="onboard-meta">Week 0</span></li>
+          <li><b>Submit the documents</b> with the application. <span class="onboard-meta">Week 0</span></li>
+          <li><b>Wait for approval.</b> Vodacom issues the merchant number and the API credentials together. Ask for the expected date in writing. <span class="onboard-meta">Several weeks</span></li>
+          <li><b>Collect the five details</b> listed in the handover table below and give them to engineering. <span class="onboard-meta">Week 3</span></li>
+          <li><b>Test in the sandbox first</b> with Vodacom's test numbers, then do one live payment of a small amount (e.g. 1,000 TZS) and confirm the order shows paid within about 30 seconds. <span class="onboard-meta">Week 3</span></li>
         </ol>
 
         <h4>What to hand to engineering when approved</h4>
@@ -351,13 +350,11 @@
             <tr><th>#</th><th>Detail</th><th>Where to find it</th></tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>Consumer Key</td><td>Safaricom developer portal &rarr; our app &rarr; Consumer Key</td></tr>
-            <tr><td>2</td><td>Consumer Secret</td><td>Safaricom developer portal &rarr; our app &rarr; Consumer Secret</td></tr>
-            <tr><td>3</td><td>Passkey</td><td>Safaricom portal &rarr; Lipa na M-Pesa Online &rarr; Passkey</td></tr>
-            <tr><td>4</td><td>Shortcode</td><td>Our Paybill or Till number</td></tr>
-            <tr><td>5</td><td>Paybill number and account</td><td>The number Safaricom issued and the reference customers quote</td></tr>
-            <tr><td>6</td><td>Initiator name</td><td>The username Safaricom created for payouts</td></tr>
-            <tr><td>7</td><td>Security credential</td><td>Safaricom&rsquo;s portal encrypts our initiator password with their key and gives us the result. Regenerate it if the password ever changes.</td></tr>
+            <tr><td>1</td><td>API key</td><td>Issued by Vodacom with the merchant account</td></tr>
+            <tr><td>2</td><td>RSA public key</td><td>Issued by Vodacom &mdash; a file or text block, not a password</td></tr>
+            <tr><td>3</td><td>Service provider code(s)</td><td>Issued by Vodacom; one for each gateway we accept (Lipa Namba and/or Paybill)</td></tr>
+            <tr><td>4</td><td>API address</td><td>Vodacom states it &mdash; one address for testing, one for live</td></tr>
+            <tr><td>5</td><td>Callback token</td><td><b>We invent this ourselves</b> &mdash; a long random string for the address Vodacom calls us back on</td></tr>
           </tbody>
         </table>
         <p class="onboard-note">Keep these in our password manager, not in email or WhatsApp. They move money.</p>
@@ -373,12 +370,12 @@
             <tr><td>Gather documents for both accounts</td><td>Business team</td><td>2&ndash;3 days</td><td>Yes &mdash; nothing starts without these</td></tr>
             <tr><td>Meta business verification</td><td>Meta</td><td>1&ndash;5 business days</td><td>Yes &mdash; blocks the WhatsApp number</td></tr>
             <tr><td>WhatsApp display name review</td><td>Meta</td><td>1&ndash;2 business days</td><td>Yes</td></tr>
-            <tr><td>Safaricom sandbox app</td><td>Business team</td><td>Same day</td><td>No &mdash; can run in parallel</td></tr>
-            <tr><td>Safaricom live approval</td><td>Safaricom</td><td>5&ndash;15 business days</td><td>Yes &mdash; blocks real payments</td></tr>
+            <tr><td>Vodacom sandbox credentials</td><td>Vodacom</td><td>With the merchant account</td><td>No &mdash; runs in parallel</td></tr>
+            <tr><td>Vodacom merchant + API approval</td><td>Vodacom</td><td>Several weeks; get a date in writing</td><td>Yes &mdash; blocks real payments</td></tr>
             <tr><td>Connect both to Spark and test</td><td>Engineering</td><td>1&ndash;2 days after credentials</td><td>&mdash;</td></tr>
           </tbody>
         </table>
-        <p class="onboard-note">Realistic end to end: 3&ndash;4 weeks if we start the Safaricom sandbox and the Meta verification on the same day. The two tracks do not depend on each other.</p>
+        <p class="onboard-note">Realistic end to end: 3&ndash;4 weeks if we start the Vodacom application and the Meta verification on the same day. The two tracks do not depend on each other.</p>
       </div>
 
       <div class="onboard-block">
@@ -386,7 +383,7 @@
         <ol class="onboard-steps">
           <li>A public web address for the business (engineering provides this &mdash; we do not need to buy anything).</li>
           <li>5 WhatsApp details: Access Token, App Secret, Phone Number ID, WABA ID, Verify Token.</li>
-          <li>7 M-Pesa details: Consumer Key, Consumer Secret, Passkey, Shortcode, Paybill number and account, Initiator name, Security credential.</li>
+          <li>5 M-Pesa (Vodacom) details: API key, RSA public key, service provider code(s), the API address, and a callback token we invent ourselves.</li>
           <li>Confirmation of who is the authorised signatory, in case either provider calls to verify.</li>
           <li>Our product list, at least for the best-selling items, in English and Swahili with TZS prices.</li>
         </ol>

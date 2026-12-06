@@ -69,8 +69,8 @@
       </div>
 
       <div class="onboard-block">
-        <h3>2. M-Pesa 企业收款账号（Paybill 或 Till）</h3>
-        <p class="onboard-lead">这个账号让客户可以直接用手机付款。Safaricom 审核批准后，每笔付款都会向我们发送确认，订单自动标记为已付款，不需要人工对账。</p>
+        <h3>2. M-Pesa 企业收款账号 — Vodacom 坦桑尼亚</h3>
+        <p class="onboard-lead">这个账号让客户可以直接用手机付款。在坦桑尼亚，M-Pesa 由 <b>Vodacom 坦桑尼亚</b>运营——不是 Safaricom（Safaricom 只在肯尼亚运营 M-Pesa）。肯尼亚账号无法接入坦桑尼亚公司，所以申请必须交给 Vodacom。每笔付款他们都会向我们发送确认，订单自动标记为已付款。</p>
 
         <h4>需要准备的材料</h4>
         <table class="onboard-table">
@@ -83,18 +83,17 @@
             <tr><td>近 3 个月银行流水</td><td>收款结算账户</td><td>我们的开户银行——必须为公司名称</td></tr>
             <tr><td>营业执照</td><td>我们获准经营</td><td>市政厅颁发的营业执照</td></tr>
             <tr><td>法定代表人身份证或护照</td><td>授权签字人身份</td><td>法定代表人本人的证件</td></tr>
-            <tr><td>M-Pesa 申请表</td><td>正式申请 Paybill 或 Till 号</td><td>Safaricom 提供表格，我们填写并提交</td></tr>
+            <tr><td>M-Pesa 商户申请表</td><td>正式申请 Lipa Namba 收款号</td><td>Vodacom 提供表格，我们填写并提交</td></tr>
           </tbody>
         </table>
 
         <h4>操作步骤</h4>
         <ol class="onboard-steps">
-          <li><b>先决定：Paybill 还是 Till。</b> Paybill 收进企业账户，可以要求客户填写备注（适合网上下单）。Till 在柜台收款更快（适合实体门店）。我们的线上订单需要 Paybill。 <span class="onboard-meta">第 0 周</span></li>
-          <li><b>先开通 Safaricom 沙盒测试。</b> 在 developer.safaricom.co.ke 注册并创建应用。这一步不需要任何材料，可以让技术团队在正式开户前先验证对接是否通畅。 <span class="onboard-meta">第 1 周</span></li>
-          <li><b>申请正式收款号。</b> 通过 Safaricom 的客户经理提交申请表和上面表格里的全部材料。 <span class="onboard-meta">第 1 周</span></li>
-          <li><b>等待审批。</b> Safaricom 在 5–15 个工作日内审核，并发放下面列出的正式凭证。 <span class="onboard-meta">5–15 天</span></li>
-          <li><b>收集交接表里的资料</b>，交给技术团队。 <span class="onboard-meta">第 3 周</span></li>
-          <li><b>做一笔真实测试。</b> 技术团队开通正式通道后，我们用自己的手机付一笔小额（例如 1,000 坦桑先令），确认订单在 30 秒左右显示为已付款。 <span class="onboard-meta">第 3 周</span></li>
+          <li><b>向 Vodacom 坦桑尼亚申请</b> M-Pesa 商户账号（Lipa Namba），通过我们的 Vodacom 客户经理办理。务必明确要求<b>接口（API）权限</b>，而不只是一个收款号——只有收款号无法自动化。 <span class="onboard-meta">第 0 周</span></li>
+          <li><b>连同申请表提交材料。</b> <span class="onboard-meta">第 0 周</span></li>
+          <li><b>等待审批。</b> Vodacom 会同时下发收款号和接口凭证。请书面确认预计时间。 <span class="onboard-meta">数周</span></li>
+          <li><b>收集交接表里的 5 项资料</b>，交给技术团队。 <span class="onboard-meta">第 3 周</span></li>
+          <li><b>先沙盒、后真实。</b> 用 Vodacom 的测试号码跑通流程，再真实支付一笔小额（例如 1,000 坦桑先令），确认订单在 30 秒左右显示为已付款。 <span class="onboard-meta">第 3 周</span></li>
         </ol>
 
         <h4>批准后要交给技术团队的资料</h4>
@@ -103,13 +102,11 @@
             <tr><th>#</th><th>资料</th><th>在哪里找</th></tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>消费者密钥（Consumer Key）</td><td>Safaricom 开发者后台 → 我们的应用 → Consumer Key</td></tr>
-            <tr><td>2</td><td>消费者密钥密码（Consumer Secret）</td><td>Safaricom 开发者后台 → 我们的应用 → Consumer Secret</td></tr>
-            <tr><td>3</td><td>通行密钥（Passkey）</td><td>Safaricom 后台 → Lipa na M-Pesa Online → Passkey</td></tr>
-            <tr><td>4</td><td>短代码（Shortcode）</td><td>我们的 Paybill 或 Till 号</td></tr>
-            <tr><td>5</td><td>Paybill 号与收款账户</td><td>Safaricom 下发的号码，以及客户填写的备注账号</td></tr>
-            <tr><td>6</td><td>发起人名称（Initiator name）</td><td>Safaricom 为出款创建的账号名</td></tr>
-            <tr><td>7</td><td>安全凭证（Security credential）</td><td>Safaricom 后台会将我们的发起人密码用他们的公钥加密，并返回结果。密码一旦变更必须重新生成。</td></tr>
+            <tr><td>1</td><td>接口密钥（API key）</td><td>Vodacom 随商户账号下发</td></tr>
+            <tr><td>2</td><td>RSA 公钥</td><td>Vodacom 下发——是一份文件或一段文本，不是密码</td></tr>
+            <tr><td>3</td><td>服务商代码（Service provider code）</td><td>Vodacom 下发；每种收款渠道（Lipa Namba 和/或 Paybill）各一个</td></tr>
+            <tr><td>4</td><td>接口地址</td><td>由 Vodacom 指定——测试一个地址、正式一个地址</td></tr>
+            <tr><td>5</td><td>回调令牌（Callback token）</td><td><b>由我们自己设定</b>——一串长随机字符，用于 Vodacom 回调我们的地址</td></tr>
           </tbody>
         </table>
         <p class="onboard-note">这些资料请存放在公司密码管理器中，不要放在邮件或 WhatsApp 聊天里。它们能直接动用资金。</p>
@@ -125,12 +122,12 @@
             <tr><td>准备两个账号所需的材料</td><td>业务团队</td><td>2–3 天</td><td>是——没有材料什么都开不了</td></tr>
             <tr><td>Meta 商家验证</td><td>Meta</td><td>1–5 个工作日</td><td>是——卡住 WhatsApp 号码开通</td></tr>
             <tr><td>WhatsApp 显示名称审核</td><td>Meta</td><td>1–2 个工作日</td><td>是</td></tr>
-            <tr><td>Safaricom 沙盒应用</td><td>业务团队</td><td>当天完成</td><td>否——可并行进行</td></tr>
-            <tr><td>Safaricom 正式审批</td><td>Safaricom</td><td>5–15 个工作日</td><td>是——卡住真实收款</td></tr>
+            <tr><td>Vodacom 沙盒凭证</td><td>Vodacom</td><td>随商户账号一并下发</td><td>否——可并行进行</td></tr>
+            <tr><td>Vodacom 商户与接口审批</td><td>Vodacom</td><td>数周；请书面确认时间</td><td>是——卡住真实收款</td></tr>
             <tr><td>接入 Spark 并测试</td><td>技术团队</td><td>拿到凭证后 1–2 天</td><td>—</td></tr>
           </tbody>
         </table>
-        <p class="onboard-note">现实预期：如果 Meta 验证和 Safaricom 沙盒在同一天启动，全流程约 3–4 周。两条线互不依赖，可以同时推进。</p>
+        <p class="onboard-note">现实预期：如果 Meta 验证和 Vodacom 申请在同一天启动，全流程约 3–4 周。两条线互不依赖，可以同时推进。</p>
       </div>
 
       <div class="onboard-block">
@@ -138,7 +135,7 @@
         <ol class="onboard-steps">
           <li>一个对外的网站地址（由技术团队提供，我们不需要购买任何东西）。</li>
           <li>WhatsApp 的 5 项资料：访问令牌、应用密钥、电话号码 ID、WABA ID、验证令牌。</li>
-          <li>M-Pesa 的 7 项资料：消费者密钥、消费者密钥密码、通行密钥、短代码、Paybill 号与账户、发起人名称、安全凭证。</li>
+          <li>M-Pesa（Vodacom）的 5 项资料：接口密钥、RSA 公钥、服务商代码、接口地址，以及由我们自己设定的回调令牌。</li>
           <li>明确谁是有权签字的负责人，以防任一方平台来电核实。</li>
           <li>我们的商品清单，至少覆盖畅销品，含英文与斯瓦希里文名称及坦桑先令价格。</li>
         </ol>
