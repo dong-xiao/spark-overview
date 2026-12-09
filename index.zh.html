@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spark · 服务开通指引（WhatsApp 店铺与 M-Pesa 收款）</title>
+  <title>Spark · 服务开通指引（WhatsApp 店铺、M-Pesa 收款与 TikTok 渠道）</title>
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -14,9 +14,9 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">Providers Onboarding · 服务开通</p>
-          <h2>开通我们的 WhatsApp 店铺和 M-Pesa 收款账号。</h2>
+          <h2>开通我们的 WhatsApp 店铺、M-Pesa 收款账号和 TikTok 渠道。</h2>
         </div>
-        <p>本页给业务团队使用。需要开通两个账号、准备两套材料。这一步不涉及任何技术操作——两个账号全部批准之后，把资料交给技术团队，剩下的由他们完成。</p>
+        <p>本页给业务团队使用。WhatsApp 试点需要开通两个账号，另外并行准备第二个销售渠道 TikTok。材料只需要准备一次——Meta、Vodacom 和 TikTok 接受的是同一套。这一步不涉及任何技术操作：某个账号批准之后，把资料交给技术团队，剩下的由他们完成。</p>
       </div>
 
       <div class="onboard-block">
@@ -69,7 +69,57 @@
       </div>
 
       <div class="onboard-block">
-        <h3>2. M-Pesa 企业收款账号 — Vodacom 坦桑尼亚</h3>
+        <h3>2. TikTok —— 企业账号与 TikTok Shop，第二个店铺渠道</h3>
+        <p class="onboard-lead">TikTok 是客户找到我们并向我们下单的第二个地方：他们刷视频、询问商品，在支持的市场里通过 <b>TikTok Shop</b> 下单。它 <b>不是一个账号</b>。TikTok 把三块能力分开提供，并且针对我们自己的国家和账号逐个审批——企业号私信、Shop 买家会话、Shop 互动模板。做私信不需要先开 Shop；一块能力获批也不代表另一块自动获批。</p>
+
+        <h4>需要准备的材料</h4>
+        <table class="onboard-table">
+          <thead>
+            <tr><th>材料</th><th>证明什么</th><th>去哪里办</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>公司注册证书</td><td>公司合法存在</td><td>商业注册与许可局（BRELA）——Meta 已经认可的那一份</td></tr>
+            <tr><td>TIN 纳税人识别号证书</td><td>税务登记有效</td><td>坦桑尼亚税务局（TRA）</td></tr>
+            <tr><td>营业执照</td><td>我们被允许经营</td><td>市政委员会营业执照</td></tr>
+            <tr><td>近 3 个月银行流水</td><td>公司有对公账户</td><td>我们的开户银行——必须显示公司名称和账号</td></tr>
+            <tr><td>授权签字人身份证件</td><td>谁可以代表公司接受 TikTok 条款</td><td>负责注册账号的董事的身份证或护照</td></tr>
+          </tbody>
+        </table>
+        <p class="onboard-note">TikTok 只会要求其中一部分，也可能追加。这套材料准备一次就够 Meta、Vodacom 和 TikTok 三家用——不要按渠道分别建档。</p>
+
+        <h4>操作步骤</h4>
+        <ol class="onboard-steps">
+          <li><b>注册 TikTok 企业账号。</b> 在 business.tiktok.com 注册 <i>公司</i> 账号，不要用个人号，使用公司邮箱，并用上面的材料完成企业认证。 <span class="onboard-meta">第 0 周</span></li>
+          <li><b>先问清我们账号能做哪些能力，再动手填表。</b> 向客户经理或 Partner Center 确认：以我们的坦桑尼亚主体和市场，三块能力分别是否可用。逐项把答复记录下来。 <span class="onboard-meta">第 0 周</span></li>
+          <li><b>申请企业号私信能力。</b> 这一项让客户可以私信我们并收到回复，需要一个已审批的应用和消息权限，不涉及 Shop。 <span class="onboard-meta">1–2 周</span></li>
+          <li><b>只有在市场支持时才注册 TikTok Shop。</b> Shop 是另一份卖家协议，有自己的佣金和结算账户。如果 TikTok 不为我们的市场提供 Shop，就记录 <b>不可用</b>，不要改用其他市场。 <span class="onboard-meta">仅在提供时</span></li>
+          <li><b>申请开发者应用。</b> 在 TikTok Partner Center（Shop 用）或 TikTok 开发者门户（私信用）创建一个应用，记下 App Key 和 App Secret，并且只申请第 2 步获批能力对应的权限。 <span class="onboard-meta">第 1–2 周</span></li>
+          <li><b>授权应用，并逐项记录结果。</b> 企业账号管理员登录并批准该应用，由此得到 access token 和账号标识。对每块能力记录 <b>已批准</b>、<b>不可用</b> 或 <b>尚未确认</b>，以及日期和 TikTok 给出的原因。 <span class="onboard-meta">第 2 周</span></li>
+          <li><b>按下表把资料交给技术团队。</b> <span class="onboard-meta">第 2 周</span></li>
+        </ol>
+
+        <h4>批准后要交给技术团队的资料</h4>
+        <table class="onboard-table">
+          <thead>
+            <tr><th>#</th><th>资料</th><th>在哪里找</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>App Key 与 App Secret</td><td>Partner Center → 我们的应用 → 基本信息</td></tr>
+            <tr><td>2</td><td>access token（以及 refresh token）</td><td>管理员授权应用时签发</td></tr>
+            <tr><td>3</td><td>企业账号 ID</td><td>企业账号设置 → 账号信息</td></tr>
+            <tr><td>4</td><td>Shop ID 与所在区域</td><td>Seller Center → 店铺资料——仅当 Shop 获批时</td></tr>
+            <tr><td>5</td><td>逐项能力记录表</td><td>我们自己的表：能力、已批准／不可用、日期、TikTok 的原因、回复条数上限与模板卡片上限</td></tr>
+            <tr><td>6</td><td>回调校验值</td><td>由我们自己拟定，一句短语即可；技术团队注册回调时交给 TikTok 保存</td></tr>
+          </tbody>
+        </table>
+        <p class="onboard-note">App Secret 和 token 放在密码管理器里，不要走邮件或聊天。能读取模板或收到消息，不等于可以发营销内容；TikTok 接受了一条消息，也不等于客户已经收到。</p>
+
+        <h4>今天已经能做到什么</h4>
+        <p class="onboard-lead" style="margin-bottom:0;">在测试环境里，Spark 已经可以用 <b>模拟</b> 跑通一段 TikTok 对话：模拟客户询问真实商品、客服接管、以及独立的 Shop 会话。这只能说明我们这一侧是通的，不能说明 TikTok 会批准我们，也不说明连接已经上线。真正的上线还需要上面这些审批，所以请把 TikTok 当作 WhatsApp 试点之后的下一个渠道，而不是试点的一部分。</p>
+      </div>
+
+      <div class="onboard-block">
+        <h3>3. M-Pesa 企业收款账号 — Vodacom 坦桑尼亚</h3>
         <p class="onboard-lead">这个账号让客户可以直接用手机付款。在坦桑尼亚，M-Pesa 由 <b>Vodacom 坦桑尼亚</b>运营——不是 Safaricom（Safaricom 只在肯尼亚运营 M-Pesa）。肯尼亚账号无法接入坦桑尼亚公司，所以申请必须交给 Vodacom。每笔付款他们都会向我们发送确认，订单自动标记为已付款。</p>
 
         <h4>需要准备的材料</h4>
@@ -113,7 +163,7 @@
       </div>
 
       <div class="onboard-block">
-        <h3>3. 时间表与分工</h3>
+        <h3>4. 时间表与分工</h3>
         <table class="onboard-table">
           <thead>
             <tr><th>事项</th><th>负责方</th><th>耗时</th><th>是否卡进度</th></tr>
@@ -124,22 +174,25 @@
             <tr><td>WhatsApp 显示名称审核</td><td>Meta</td><td>1–2 个工作日</td><td>是</td></tr>
             <tr><td>Vodacom 沙盒凭证</td><td>Vodacom</td><td>随商户账号一并下发</td><td>否——可并行进行</td></tr>
             <tr><td>Vodacom 商户与接口审批</td><td>Vodacom</td><td>数周；请书面确认时间</td><td>是——卡住真实收款</td></tr>
-            <tr><td>接入 Spark 并测试</td><td>技术团队</td><td>拿到凭证后 1–2 天</td><td>—</td></tr>
+            <tr><td>TikTok：确认我们账号可用的能力</td><td>业务团队 + TikTok</td><td>第 0 周内</td><td>否——但决定后面 TikTok 的全部工作</td></tr>
+            <tr><td>TikTok：逐项审批应用</td><td>TikTok</td><td>2–4 周；请书面确认时间</td><td>否——TikTok 是试点之后的下一个渠道</td></tr>
+            <tr><td>把账号接入 Spark 并测试</td><td>技术团队</td><td>拿到凭证后每个渠道 1–2 天</td><td>—</td></tr>
           </tbody>
         </table>
-        <p class="onboard-note">现实预期：如果 Meta 验证和 Vodacom 申请在同一天启动，全流程约 3–4 周。两条线互不依赖，可以同时推进。</p>
+        <p class="onboard-note">现实预期：如果 Meta 验证和 Vodacom 申请在同一天启动，WhatsApp 与 M-Pesa 全流程约 3–4 周。TikTok 并行推进，不在试点的关键路径上——之所以建议尽早启动，只是因为 TikTok 自己的审核是最慢的一段。</p>
       </div>
 
       <div class="onboard-block">
-        <h3>4. 技术团队需要我们从这里交什么——一张清单</h3>
+        <h3>5. 技术团队需要我们从这里交什么——一张清单</h3>
         <ol class="onboard-steps">
           <li>一个对外的网站地址（由技术团队提供，我们不需要购买任何东西）。</li>
           <li>WhatsApp 的 5 项资料：访问令牌、应用密钥、电话号码 ID、WABA ID、验证令牌。</li>
           <li>M-Pesa（Vodacom）的 5 项资料：接口密钥、RSA 公钥、服务商代码、接口地址，以及由我们自己设定的回调令牌。</li>
           <li>明确谁是有权签字的负责人，以防任一方平台来电核实。</li>
           <li>我们的商品清单，至少覆盖畅销品，含英文与斯瓦希里文名称及坦桑先令价格。</li>
+          <li>TikTok 的 6 项资料：App Key、App Secret、access token、企业账号 ID、Shop ID 与区域（仅在 Shop 获批时），以及 TikTok 逐项批准或拒绝及其原因的记录表。</li>
         </ol>
-        <p class="onboard-note">这五项交齐之后，剩下的都是技术团队的工作。业务团队在真实测试之前没有其他任务。</p>
+        <p class="onboard-note">这六项交齐之后，剩下的都是技术团队的工作。业务团队在真实测试之前没有其他任务。WhatsApp 与 M-Pesa 就够启动试点；TikTok 等审批到了再接入。</p>
       </div>
 
       <p style="margin-top:26px;font-size:13px;color:var(--muted);">

@@ -262,9 +262,9 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">Providers Onboarding</p>
-          <h2>Opening our WhatsApp store and M-Pesa account.</h2>
+          <h2>Opening our WhatsApp store, our M-Pesa account and our TikTok channel.</h2>
         </div>
-        <p>For the business team. Two accounts to open, two sets of documents to collect. No technical work happens at this stage &mdash; once both accounts are approved, hand the details to engineering and they take over.</p>
+        <p>For the business team. Two accounts to open for the WhatsApp pilot, plus a second sales channel, TikTok, prepared alongside it. Collect the documents once &mdash; Meta, Vodacom and TikTok accept the same set. No technical work happens at this stage: once an account is approved, hand the details to engineering and they take over.</p>
       </div>
 
       <div class="onboard-block">
@@ -317,7 +317,57 @@
       </div>
 
       <div class="onboard-block">
-        <h3>2. M-Pesa business account — Vodacom Tanzania</h3>
+        <h3>2. TikTok &mdash; business account and Shop, the second storefront</h3>
+        <p class="onboard-lead">TikTok is the second place customers find and buy from us: they watch, ask about a product, and in supported markets check out through a <b>TikTok Shop</b>. It is <b>not one account</b>. TikTok sells three separate products and decides each one for our own country and account &mdash; messages on our business profile, buyer chat for a Shop, and Shop engagement templates. A Shop is not required for profile messaging, and approval of one product does not cover another.</p>
+
+        <h4>Documents to prepare</h4>
+        <table class="onboard-table">
+          <thead>
+            <tr><th>Document</th><th>What it proves</th><th>Where to get it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Business registration certificate</td><td>The company legally exists</td><td>BRELA &mdash; the same certificate Meta already accepted</td></tr>
+            <tr><td>TIN certificate</td><td>Tax registration is current</td><td>Tanzania Revenue Authority (TRA)</td></tr>
+            <tr><td>Business licence</td><td>We are permitted to trade</td><td>Municipal council business licence</td></tr>
+            <tr><td>Bank statement, last 3 months</td><td>The company holds a business bank account</td><td>Our bank &mdash; must show the company name and account number</td></tr>
+            <tr><td>Authorised signatory ID</td><td>Who may accept TikTok&rsquo;s terms on our behalf</td><td>National ID or passport of the director who registers the account</td></tr>
+          </tbody>
+        </table>
+        <p class="onboard-note">TikTok asks for a subset of these and may ask for more. Collecting this set once serves Meta, Vodacom and TikTok &mdash; do not gather a separate file for each.</p>
+
+        <h4>Steps</h4>
+        <ol class="onboard-steps">
+          <li><b>Create a TikTok business account.</b> Register the <i>company</i>, not a personal profile, at business.tiktok.com with a company email address, and complete business verification with the documents above. <span class="onboard-meta">Week 0</span></li>
+          <li><b>Ask TikTok which products our account can have &mdash; before filling anything in.</b> Ask the account manager or Partner Center whether our Tanzanian entity and market are eligible for each of the three products. Write the answer down per product. <span class="onboard-meta">Week 0</span></li>
+          <li><b>Apply for profile messaging.</b> This is what lets a shopper message our profile and receive a reply. It needs an approved app and the messaging permission; no Shop is involved. <span class="onboard-meta">1&ndash;2 weeks</span></li>
+          <li><b>Register a TikTok Shop only if our market supports one.</b> A Shop is a separate seller agreement with its own commission and settlement account. If TikTok does not offer a Shop for our market, record <b>not available</b> and do not substitute another market. <span class="onboard-meta">Only if offered</span></li>
+          <li><b>Request the developer app.</b> Create one app in TikTok Partner Center (for Shop) or the TikTok developer portal (for messaging), note the App Key and App Secret, and request only the scopes for the products approved in step 2. <span class="onboard-meta">Week 1&ndash;2</span></li>
+          <li><b>Authorise the app and record the result per product.</b> The business account administrator signs in and approves the app; this produces the access token and the account identifiers. For each product record <b>approved</b>, <b>not available</b> or <b>not yet verified</b>, the date, and TikTok&rsquo;s reason. <span class="onboard-meta">Week 2</span></li>
+          <li><b>Hand the details to engineering</b> from the table below. <span class="onboard-meta">Week 2</span></li>
+        </ol>
+
+        <h4>What to hand to engineering when approved</h4>
+        <table class="onboard-table">
+          <thead>
+            <tr><th>#</th><th>Detail</th><th>Where to find it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>App Key and App Secret</td><td>Partner Center &rarr; our app &rarr; basic information</td></tr>
+            <tr><td>2</td><td>Access token (and refresh token)</td><td>Issued when the administrator authorises the app</td></tr>
+            <tr><td>3</td><td>Business account ID</td><td>Business account settings &rarr; account information</td></tr>
+            <tr><td>4</td><td>Shop ID and region</td><td>Seller Center &rarr; shop profile &mdash; only if a Shop was approved</td></tr>
+            <tr><td>5</td><td>Per-product capability record</td><td>Our own table: product, approved / not available, date, TikTok&rsquo;s reason, reply limits and template card limits</td></tr>
+            <tr><td>6</td><td>Callback verification value</td><td>We invent it ourselves &mdash; any short phrase. TikTok stores it when engineering registers the callback.</td></tr>
+          </tbody>
+        </table>
+        <p class="onboard-note">Keep the App Secret and tokens in the password manager, never in email or chat. Reading a template or receiving a message is not permission to send marketing, and TikTok accepting a message is not the same as the customer receiving it.</p>
+
+        <h4>What is ready today</h4>
+        <p class="onboard-lead" style="margin-bottom:0;">Spark can already run a TikTok conversation against a <b>simulation</b> in our test environment: a fake shopper asking about a real product, a staff takeover, and a separate Shop thread. That shows our side works &mdash; it does not show that TikTok will approve us or that the connection is live. Live access needs the approvals above, so plan TikTok as the channel after the WhatsApp pilot, not part of it.</p>
+      </div>
+
+      <div class="onboard-block">
+        <h3>3. M-Pesa business account — Vodacom Tanzania</h3>
         <p class="onboard-lead">This is the account that lets customers pay us from their phone. In Tanzania M-Pesa is run by <b>Vodacom Tanzania</b> — not Safaricom, which runs M-Pesa in Kenya. A Kenyan account cannot be connected to a Tanzanian business, so the application must go to Vodacom. They send us a confirmation for every payment, so orders are marked paid automatically.</p>
 
         <h4>Documents to prepare</h4>
@@ -361,7 +411,7 @@
       </div>
 
       <div class="onboard-block">
-        <h3>3. Timeline and who does what</h3>
+        <h3>4. Timeline and who does what</h3>
         <table class="onboard-table">
           <thead>
             <tr><th>What</th><th>Owner</th><th>How long</th><th>Blocking?</th></tr>
@@ -372,22 +422,25 @@
             <tr><td>WhatsApp display name review</td><td>Meta</td><td>1&ndash;2 business days</td><td>Yes</td></tr>
             <tr><td>Vodacom sandbox credentials</td><td>Vodacom</td><td>With the merchant account</td><td>No &mdash; runs in parallel</td></tr>
             <tr><td>Vodacom merchant + API approval</td><td>Vodacom</td><td>Several weeks; get a date in writing</td><td>Yes &mdash; blocks real payments</td></tr>
-            <tr><td>Connect both to Spark and test</td><td>Engineering</td><td>1&ndash;2 days after credentials</td><td>&mdash;</td></tr>
+            <tr><td>TikTok: confirm which products our account can have</td><td>Business team + TikTok</td><td>Within week 0</td><td>No &mdash; decides the rest of the TikTok work</td></tr>
+            <tr><td>TikTok: approve the app for each product</td><td>TikTok</td><td>2&ndash;4 weeks; ask for a date in writing</td><td>No &mdash; TikTok is the channel after the pilot</td></tr>
+            <tr><td>Connect the accounts to Spark and test</td><td>Engineering</td><td>1&ndash;2 days per channel after credentials</td><td>&mdash;</td></tr>
           </tbody>
         </table>
-        <p class="onboard-note">Realistic end to end: 3&ndash;4 weeks if we start the Vodacom application and the Meta verification on the same day. The two tracks do not depend on each other.</p>
+        <p class="onboard-note">Realistic end to end: 3&ndash;4 weeks for WhatsApp and M-Pesa if we start the Vodacom application and the Meta verification on the same day. TikTok runs in parallel and is not on the pilot path &mdash; start it early only because TikTok&rsquo;s own reviews are the slowest part.</p>
       </div>
 
       <div class="onboard-block">
-        <h3>4. What engineering needs from us &mdash; one checklist</h3>
+        <h3>5. What engineering needs from us &mdash; one checklist</h3>
         <ol class="onboard-steps">
           <li>A public web address for the business (engineering provides this &mdash; we do not need to buy anything).</li>
           <li>5 WhatsApp details: Access Token, App Secret, Phone Number ID, WABA ID, Verify Token.</li>
           <li>5 M-Pesa (Vodacom) details: API key, RSA public key, service provider code(s), the API address, and a callback token we invent ourselves.</li>
           <li>Confirmation of who is the authorised signatory, in case either provider calls to verify.</li>
           <li>Our product list, at least for the best-selling items, in English and Swahili with TZS prices.</li>
+          <li>6 TikTok details: App Key, App Secret, access token, business account ID, Shop ID and region (only if a Shop was approved), and the per-product record of what TikTok approved or refused and why.</li>
         </ol>
-        <p class="onboard-note">Once all five are with engineering, the rest is their work. Business team has no further tasks until the live test.</p>
+        <p class="onboard-note">Once all six are with engineering, the rest is their work. Business team has no further tasks until the live test. WhatsApp and M-Pesa are enough to open the pilot; TikTok is added when its approvals arrive.</p>
       </div>
     </div>
   </section>
