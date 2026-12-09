@@ -186,7 +186,7 @@
       <div class="onboard-block">
         <h3>5. 技术团队需要我们从这里交什么——一张清单</h3>
         <ol class="onboard-steps">
-          <li>一个对外的网站地址（由技术团队提供，我们不需要购买任何东西）。</li>
+          <li>网址：以公司名义注册的 <code>silksea.co.tz</code>，以及续费日期和 DNS 权限（见下文“我们的网址”）。域名由我们注册，配置由技术团队完成。</li>
           <li>WhatsApp 的 5 项资料：访问令牌、应用密钥、电话号码 ID、WABA ID、验证令牌。</li>
           <li>M-Pesa（Vodacom）的 5 项资料：接口密钥、RSA 公钥、服务商代码、接口地址，以及由我们自己设定的回调令牌。</li>
           <li>明确谁是有权签字的负责人，以防任一方平台来电核实。</li>
@@ -200,6 +200,98 @@
         <a href="index.html">English</a> · <a href="index.html#providers">Read this in English</a> ·
         返回 <a href="index.html">概览首页</a>
       </p>
+    </div>
+  </section>
+
+  <section class="section" id="domain">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">我们的网址 · Our web address</p>
+          <h2>注册 silksea.co.tz。</h2>
+        </div>
+        <p>这是我们自己的网络地址，也是企业邮箱要用的域名。它属于公司资产，所以要用公司名义注册，而不是员工个人名义。坦桑尼亚的 <code>.tz</code> 由 TCRA（通信管理局）管理，注册必须通过他们认证的注册商办理——不能直接向 TCRA 注册。</p>
+      </div>
+
+      <div class="onboard-block">
+        <h3>1. 域名，以及已经被占用的名字</h3>
+        <p class="onboard-lead">2026 年 12 月 9 日查询注册局：<b>silksea.co.tz 可用</b>。注册局的查询返回“未找到”，说明还没有人注册。可用状态随时可能变化，购买当天要再查一次。</p>
+        <table class="onboard-table">
+          <thead>
+            <tr><th>名称</th><th>2026 年 12 月 9 日状态</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>silksea.co.tz</b></td><td><b>可用</b></td><td>首选——坦桑尼亚商业命名空间，任何注册企业都可申请</td></tr>
+            <tr><td>silksea.tz</td><td>可用</td><td>同样开放，但 TCRA 把它列为面向注册企业的 premium 名称，价格会更高</td></tr>
+            <tr><td>silksea.com</td><td>已被注册</td><td>已被注册并停在 Afternic（域名交易平台）——想拿到需要谈收购，不是注册</td></tr>
+            <tr><td>silksea.co、.shop、.africa、.online、.store</td><td>可用</td><td>如果除了坦桑尼亚域名还想要国际名称，可以一并考虑</td></tr>
+          </tbody>
+        </table>
+        <p class="onboard-note">不要用 <code>.or.tz</code>：那个命名空间是给非营利组织的。企业应该用 <code>.co.tz</code>。</p>
+      </div>
+
+      <div class="onboard-block">
+        <h3>2. 需要准备</h3>
+        <table class="onboard-table">
+          <thead>
+            <tr><th>项目</th><th>注册商为什么要</th><th>去哪里办</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>BRELA 公司注册证书</td><td>证明公司存在、有资格持有 <code>.co.tz</code> 名称</td><td>商业注册与许可局——就是 Meta 已经认可的那一份</td></tr>
+            <tr><td>TIN 纳税人识别号证书</td><td>税务登记，通常与注册证书一起要求</td><td>坦桑尼亚税务局（TRA）</td></tr>
+            <tr><td>会真正查看的公司邮箱</td><td>作为注册人联系邮箱。续费通知和所有权争议都发到这里。</td><td>公司自己的邮箱——不要用个人邮箱，也不要用可能离职的员工邮箱</td></tr>
+            <tr><td>联系人姓名与电话</td><td>注册商支持与续费提醒</td><td>负责这件事的人</td></tr>
+            <tr><td>名称服务器（DNS）地址</td><td>网站和邮箱要解析到哪里</td><td>技术团队——在第 4 步之前先问好</td></tr>
+          </tbody>
+        </table>
+        <p class="onboard-note">官方页面只写“符合一般要求”，没有列出具体材料，最终清单以注册商为准。实践中坦桑尼亚注册商要的就是这两份证书，我们都已经有了。</p>
+      </div>
+
+      <div class="onboard-block">
+        <h3>3. 操作步骤</h3>
+        <ol class="onboard-steps">
+          <li><b>再确认域名仍然可用。</b> 在注册局官网 karibu.tz 的 WHOIS 查询。 <span class="onboard-meta">第 0 天</span></li>
+          <li><b>选一家 TCRA 认证注册商，比较“纯域名”价格。</b> 只有认证注册商才能注册 <code>.tz</code>，价格各家自定——有些报的是主机套餐，要单独问域名的价格。 <span class="onboard-meta">第 0 天</span></li>
+          <li><b>用公司名义注册。</b> 注册人是 Silksea，填 BRELA 号与公司邮箱，至少注册一年。 <span class="onboard-meta">第 0–1 天</span></li>
+          <li><b>付款并保留凭证。</b> 注册商发票是我们续费和遇到争议时的所有权证明。 <span class="onboard-meta">第 0–1 天</span></li>
+          <li><b>锁定域名并开启自动续费。</b> 锁定可以防止未授权转移；自动续费可以防止因为人员变动忘记续费。 <span class="onboard-meta">第 1 天</span></li>
+          <li><b>把 DNS 交给技术团队。</b> 要么按他们给的名称服务器设置，要么委派注册商账号权限——不要给密码。 <span class="onboard-meta">第 1 天</span></li>
+          <li><b>确认能解析。</b> 打开网站、发一封测试邮件，然后再把地址对外公布。 <span class="onboard-meta">第 1–2 天</span></li>
+        </ol>
+        <p class="onboard-note">虽然只要一天，也要尽早做：在 WhatsApp 资料、商品目录或任何发票上出现网址之前，域名必须先到位。</p>
+      </div>
+
+      <div class="onboard-block">
+        <h3>4. 可以比较的认证注册商</h3>
+        <p class="onboard-lead">TCRA 官网列出了所有认证注册商及其套餐。下面八家都在名单内；请比较“纯域名”价格，而不是主机套餐价格。</p>
+        <table class="onboard-table">
+          <thead>
+            <tr><th>注册商</th><th>网站</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Afriregister</td><td>afriregister.co.tz</td></tr>
+            <tr><td>Bestcom</td><td>bestcom.tz</td></tr>
+            <tr><td>Habari Node</td><td>habari.co.tz</td></tr>
+            <tr><td>Kilihost</td><td>kilihost.com</td></tr>
+            <tr><td>Microsafi</td><td>dhs.microsafi.com</td></tr>
+            <tr><td>PowerComputers</td><td>powerwebtz.com</td></tr>
+            <tr><td>Route Africa Networks</td><td>routeafrica.co.tz</td></tr>
+            <tr><td>Webline Africa</td><td>webline.co.tz</td></tr>
+          </tbody>
+        </table>
+        <p class="onboard-note">2026 年 12 月注册局套餐页的价格参考：本地套餐约 <b>49,000 TZS/年</b>起，多数“域名 + 主机”套餐在 <b>70,000 至 175,000 TZS/年</b>之间。某国际转售商在加上管理费后约 <b>99 USD/年</b>——是本地渠道的两到三倍，而且没有本地支持。</p>
+      </div>
+
+      <div class="onboard-block">
+        <h3>5. 要交给技术团队的资料</h3>
+        <ol class="onboard-steps">
+          <li>域名本身：<code>silksea.co.tz</code>，以及它的续费日期。</li>
+          <li>要么是我们已经在注册商面板里设置好的名称服务器，要么是注册商账号的委派权限。</li>
+          <li>确认注册人联系邮箱是公司邮箱，这样续费通知会发到我们这里，而不是某位前同事。</li>
+          <li>注册商发票，归档到公司记录里。</li>
+        </ol>
+        <p class="onboard-note">TCRA 目前要求所有 <code>.tz</code> 持有人在注册商处保持联系信息最新。这决定了续费提醒能不能送到——否则域名会悄悄过期。</p>
+      </div>
     </div>
   </section>
 </main>

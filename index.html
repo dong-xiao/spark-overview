@@ -32,6 +32,7 @@
     <nav class="nav" aria-label="Primary">
       <a class="hide-sm" href="#visuals">Visuals</a>
       <a href="#providers">Providers</a>
+      <a href="#domain">Domain</a>
       <a href="readme.html">Brief</a>
       <a href="viewer.html">Viewer</a>
       <a class="btn btn-primary btn-sm" href="out/spark-business-overview.pdf">Deck PDF</a>
@@ -434,7 +435,7 @@
       <div class="onboard-block">
         <h3>5. What engineering needs from us &mdash; one checklist</h3>
         <ol class="onboard-steps">
-          <li>A public web address for the business (engineering provides this &mdash; we do not need to buy anything).</li>
+          <li>The web address: <code>silksea.co.tz</code> registered in the company&rsquo;s name, with the renew date and DNS access (see <a href="#domain">our web address</a>). Engineering configures it &mdash; we register it.</li>
           <li>5 WhatsApp details: Access Token, App Secret, Phone Number ID, WABA ID, Verify Token.</li>
           <li>5 M-Pesa (Vodacom) details: API key, RSA public key, service provider code(s), the API address, and a callback token we invent ourselves.</li>
           <li>Confirmation of who is the authorised signatory, in case either provider calls to verify.</li>
@@ -444,6 +445,98 @@
         <p class="onboard-note">Once all six are with engineering, the rest is their work. Business team has no further tasks until the live test. WhatsApp and M-Pesa are enough to open the pilot; TikTok is added when its approvals arrive.</p>
       </div>
     </div>
+
+  <section class="section" id="domain">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Our web address</p>
+          <h2>Registering silksea.co.tz.</h2>
+        </div>
+        <p>Our own address on the web, and the mailbox our business email will use. It is a company asset, so we register it in the company&rsquo;s name rather than an employee&rsquo;s. Tanzania&rsquo;s <code>.tz</code> registry is run by TCRA (the Communications Regulatory Authority), and registration happens through a registrar they accredit &mdash; never directly with TCRA.</p>
+      </div>
+
+      <div class="onboard-block">
+        <h3>1. The name, and what is already taken</h3>
+        <p class="onboard-lead">Checked against the registry on 9 December 2026: <b>silksea.co.tz is free</b>. The registry&rsquo;s own lookup returns &ldquo;not found&rdquo;, which means no one has registered it. Availability changes without notice, so re-check on the day we buy.</p>
+        <table class="onboard-table">
+          <thead>
+            <tr><th>Name</th><th>Status on 9 Dec 2026</th><th>Note</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>silksea.co.tz</b></td><td><b>Free</b></td><td>Our first choice &mdash; the Tanzanian commercial namespace, open to any registered business</td></tr>
+            <tr><td>silksea.tz</td><td>Free</td><td>Also open, but TCRA lists it as a premium name for a registered business &mdash; expect a higher price</td></tr>
+            <tr><td>silksea.com</td><td>Taken</td><td>Registered and parked at Afternic, a domain marketplace &mdash; buying it is a negotiation, not a registration</td></tr>
+            <tr><td>silksea.co, .shop, .africa, .online, .store</td><td>Free</td><td>Options if we want a global name as well as the Tanzanian one</td></tr>
+          </tbody>
+        </table>
+        <p class="onboard-note">Do not use <code>.or.tz</code>: that namespace is for non-profit organisations. A company belongs in <code>.co.tz</code>.</p>
+      </div>
+
+      <div class="onboard-block">
+        <h3>2. What to prepare</h3>
+        <table class="onboard-table">
+          <thead>
+            <tr><th>Item</th><th>Why the registrar wants it</th><th>Where to get it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>BRELA certificate</td><td>Proves the company exists and may hold a <code>.co.tz</code> name</td><td>Business Registration and Licensing Agency &mdash; the same certificate Meta accepted</td></tr>
+            <tr><td>TIN certificate</td><td>Tax registration, usually asked for alongside the certificate</td><td>Tanzania Revenue Authority (TRA)</td></tr>
+            <tr><td>A company email we actually read</td><td>This becomes the registrant contact. Renewal notices and ownership disputes go here.</td><td>Our own mailbox &mdash; not a personal address, not a staff member who may leave</td></tr>
+            <tr><td>Contact name and phone</td><td>Registrar support and renewal reminders</td><td>Whoever owns this task</td></tr>
+            <tr><td>Name server targets</td><td>Where the site and email should resolve</td><td>Engineering &mdash; ask before step 4</td></tr>
+          </tbody>
+        </table>
+        <p class="onboard-note">The official pages describe the requirement as &ldquo;the general requirements&rdquo; without listing documents, so the exact list is the registrar&rsquo;s. Both certificates are what Tanzanian registrars ask for in practice, and we already hold them.</p>
+      </div>
+
+      <div class="onboard-block">
+        <h3>3. Steps</h3>
+        <ol class="onboard-steps">
+          <li><b>Re-check the name is still free.</b> Use the WHOIS lookup on karibu.tz, the registry&rsquo;s own site. <span class="onboard-meta">Day 0</span></li>
+          <li><b>Pick a TCRA-accredited registrar and compare a domain-only price.</b> Only accredited registrars may register <code>.tz</code> names, and each sets its own price &mdash; some quote hosting bundles, so ask for the domain on its own. <span class="onboard-meta">Day 0</span></li>
+          <li><b>Register it in the company&rsquo;s name.</b> Registrant = Silksea, with the BRELA number and the company email. Register for at least one year. <span class="onboard-meta">Day 0&ndash;1</span></li>
+          <li><b>Pay and keep the receipt.</b> The registrar&rsquo;s invoice is our proof of ownership for renewals and for any dispute. <span class="onboard-meta">Day 0&ndash;1</span></li>
+          <li><b>Lock the domain and switch on auto-renew.</b> A registrar lock stops unauthorised transfers; auto-renew stops the name expiring because someone changed jobs. <span class="onboard-meta">Day 1</span></li>
+          <li><b>Give engineering the DNS.</b> Either set the name servers they specify, or delegate access to the registrar account &mdash; not the password. <span class="onboard-meta">Day 1</span></li>
+          <li><b>Confirm it resolves.</b> Load the site and send one test email before we publish the address anywhere. <span class="onboard-meta">Day 1&ndash;2</span></li>
+        </ol>
+        <p class="onboard-note">Do this early even though it takes a day: the domain is needed before the web address appears on the WhatsApp profile, the catalogue or any invoice.</p>
+      </div>
+
+      <div class="onboard-block">
+        <h3>4. Accredited registrars to compare</h3>
+        <p class="onboard-lead">TCRA&rsquo;s own site lists the accredited registrars and their packages. These eight are among them; compare the domain-only price, not the hosting bundle.</p>
+        <table class="onboard-table">
+          <thead>
+            <tr><th>Registrar</th><th>Website</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Afriregister</td><td>afriregister.co.tz</td></tr>
+            <tr><td>Bestcom</td><td>bestcom.tz</td></tr>
+            <tr><td>Habari Node</td><td>habari.co.tz</td></tr>
+            <tr><td>Kilihost</td><td>kilihost.com</td></tr>
+            <tr><td>Microsafi</td><td>dhs.microsafi.com</td></tr>
+            <tr><td>PowerComputers</td><td>powerwebtz.com</td></tr>
+            <tr><td>Route Africa Networks</td><td>routeafrica.co.tz</td></tr>
+            <tr><td>Webline Africa</td><td>webline.co.tz</td></tr>
+          </tbody>
+        </table>
+        <p class="onboard-note">Price guides from the registry&rsquo;s package list in December 2026: local bundles run from about <b>49,000 TZS a year</b>, with most domain-plus-hosting packages between <b>70,000 and 175,000 TZS a year</b>. An international reseller sold <code>.tz</code> at roughly <b>99 USD a year</b> once its management fee was added &mdash; two to three times the local route, with no local support.</p>
+      </div>
+
+      <div class="onboard-block">
+        <h3>5. What to hand to engineering</h3>
+        <ol class="onboard-steps">
+          <li>The domain itself: <code>silksea.co.tz</code>, and the date it renews.</li>
+          <li>Either the name servers engineering should use, set by us in the registrar panel &mdash; or delegated access to the registrar account.</li>
+          <li>Confirmation that the registrant contact is the company mailbox, so renewal notices reach us and not a former colleague.</li>
+          <li>The registrar&rsquo;s invoice, filed with the company records.</li>
+        </ol>
+        <p class="onboard-note">TCRA currently asks every <code>.tz</code> holder to keep their contact details current at their registrar. That is the difference between a renewal reminder arriving and a domain quietly lapsing.</p>
+      </div>
+    </div>
+  </section>
   </section>
 
   <section class="section">
