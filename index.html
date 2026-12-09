@@ -344,7 +344,7 @@
           <li><b>Apply for profile messaging.</b> This is what lets a shopper message our profile and receive a reply. It needs an approved app and the messaging permission; no Shop is involved. <span class="onboard-meta">1&ndash;2 weeks</span></li>
           <li><b>Register a TikTok Shop only if TikTok confirms our market.</b> A Shop is a separate seller agreement with its own commission and settlement account. If it is refused &mdash; the expected answer today &mdash; record <b>not available</b> with TikTok&rsquo;s wording, and continue with messaging only if messaging was granted. <span class="onboard-meta">Only if offered</span></li>
           <li><b>Request the developer app.</b> Create one app in TikTok Partner Center (for Shop) or the TikTok developer portal (for messaging), note the App Key and App Secret, and request only the scopes for the products approved in step 2. <span class="onboard-meta">Week 1&ndash;2</span></li>
-          <li><b>Authorise the app and record the result per product.</b> The business account administrator signs in and approves the app; this produces the access token and the account identifiers. For each product record <b>approved</b>, <b>not available</b> or <b>not yet verified</b>, the date, and TikTok&rsquo;s reason. <span class="onboard-meta">Week 2</span></li>
+          <li><b>Authorise the app and record the result per product.</b> The business account administrator signs in and approves the app; this produces the access token and the account identifiers. For each product record <b>approved</b>, <b>not available</b> or <b>not yet verified</b>, the date, TikTok&rsquo;s reason, the scopes granted and the events they will deliver. <span class="onboard-meta">Week 2</span></li>
           <li><b>Hand the details to engineering</b> from the table below. <span class="onboard-meta">Week 2</span></li>
         </ol>
 
@@ -358,7 +358,7 @@
             <tr><td>2</td><td>Access token (and refresh token)</td><td>Issued when the administrator authorises the app</td></tr>
             <tr><td>3</td><td>Business account ID</td><td>Business account settings &rarr; account information</td></tr>
             <tr><td>4</td><td>Shop ID and region</td><td>Seller Center &rarr; shop profile &mdash; only if a Shop was approved</td></tr>
-            <tr><td>5</td><td>Per-product capability record</td><td>Our own table: product, approved / not available, date, TikTok&rsquo;s reason, reply limits and template card limits</td></tr>
+            <tr><td>5</td><td>Entitlements per product</td><td>Our own table, one row per product: approved / not available, date, TikTok&rsquo;s reason, the scopes granted, which events TikTok will deliver to us, reply limits and template card limits. This is what engineering configures the connection from.</td></tr>
             <tr><td>6</td><td>Callback verification value</td><td>We invent it ourselves &mdash; any short phrase. TikTok stores it when engineering registers the callback.</td></tr>
           </tbody>
         </table>
@@ -369,7 +369,8 @@
         <p class="onboard-lead" style="margin-bottom:0;">Three limits stay. Payment is still completed by the customer <b>in M-Pesa, outside the chat</b>, so the sale finishes in Spark&rsquo;s backend, not in TikTok. Refunds and complaints still go to a person. And a text thread is a weaker place to browse than a catalogue, so keep a product link for discovery even when the thread can sell.</p>
 
         <h4>What is ready today</h4>
-        <p class="onboard-lead" style="margin-bottom:0;">Spark can already run a TikTok conversation against a <b>simulation</b> in our test environment: a fake shopper asking about a real product, a staff takeover, and a separate Shop thread. That shows our side works &mdash; it does not show that TikTok will approve us, that our market is eligible, or that any connection is live. If both Shop and messaging turn out to be unavailable for Tanzania, TikTok is <b>not a channel for us yet</b>, and saying so is the correct outcome rather than a delay.</p>
+        <p class="onboard-lead">Spark&rsquo;s own half is built. The channel adapter that receives a TikTok event now exists: it checks authenticity, refuses anything it cannot verify, removes duplicates, keeps a profile DM separate from a Shop buyer thread, and hands the message to the same assistant and tools that answer on WhatsApp. So the day TikTok grants the account, the purchase path is already there.</p>
+        <p class="onboard-lead" style="margin-bottom:0;">Two pieces are still TikTok&rsquo;s to give: <b>the grant</b> for our account and market, and <b>the exact contract</b> &mdash; the signature a callback is signed with, and the events they will actually deliver to us. Until those arrive the adapter stays deliberately inert: it refuses every callback rather than trusting one. Nothing here shows that TikTok will approve us, that our market is eligible, or that any connection is live. If both Shop and messaging turn out to be unavailable for Tanzania, TikTok is <b>not a channel for us yet</b>, and saying so is the correct outcome rather than a delay.</p>
       </div>
 
       <div class="onboard-block">
